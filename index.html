@@ -1,729 +1,129 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colin Blackshear</title>
+<meta name="description" content="Colin Blackshear's studio: films, music, painting, the Kaleidobox and whatever comes next.">
+<meta name="theme-color" content="#0c0d0c">
 <script>
-// inside Instagram, Facebook, TikTok and the like the 3D room is too much for the app's browser, so they get the pre-rendered set
-// (?3d keeps the 3D room for anyone who asks for it)
-if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent) && !/[?&]3d\b/.test(location.search)) location.replace('lite/' + location.hash);
+// inside Instagram, Facebook, TikTok and the like a 3D room is too much for the app's browser, so they get the pre-rendered set
+// (?3d keeps the 3D studio for anyone who asks for it)
+if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent) && !/[?&]3d\b/.test(location.search)) location.replace('lite/');
 </script>
-<title>Blackshear TV</title>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0c0d0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Blackshear TV">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-title" content="Blackshear">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:wght@500;700&family=VT323&display=swap">
-<style>[hidden]{display:none!important}body{margin:0}
-
-/* Layout: a full-bleed lit 3D set (one seamless wall color, a walnut 1970s TV under a key light); type floats over it like film titles */
-:root{
-  --night:#0c0d0c;
-  --title:#efe8d8;
-  --title-soft:rgba(239,232,216,.62);
-  --phosphor:#a6ff92;
-  --f-display:"Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --f-name:"Cormorant Garamond", "Instrument Serif", Georgia, serif;
-  color-scheme:dark;
-}
-html,body{height:100%;overflow:hidden}
-body{background:var(--night);color:var(--title);font-family:var(--f-mono)}
-*{box-sizing:border-box}
-button{font:inherit;color:inherit}
-button:focus-visible{outline:2px solid var(--title);outline-offset:3px}
-
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.fx{position:fixed;inset:0;pointer-events:none}
-.vignette{background:radial-gradient(120% 95% at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,.72) 100%)}
-.grain{inset:-50%;opacity:.12;mix-blend-mode:overlay;animation:grain 0.9s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-.curtain{background:#000;transition:opacity 2.4s ease}
-.curtain.up{opacity:0}
-
-.ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
-  padding-block:18px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
-  text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.ui button{pointer-events:auto}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.name{margin:0;line-height:0}
-.name svg{display:block;height:clamp(30px, 5.4vw, 50px);width:auto;max-width:min(78vw, 520px);overflow:visible}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sections{display:flex;gap:clamp(12px, 2.4vw, 26px);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;pointer-events:auto}
-.sections a{color:var(--title-soft);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .3s, border-color .3s}
-.sections a:hover,.sections a[aria-current="true"]{color:var(--title);border-bottom-color:rgba(239,232,216,.5)}
-.sections a:focus-visible{outline:2px solid var(--title);outline-offset:3px}
-
-.bottom{display:grid;gap:12px;justify-items:center}
-.label{text-align:center;max-width:60ch;display:grid;gap:4px}
-.label .num{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--title-soft)}
-.label h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.7rem, 4vw, 2.5rem);line-height:1.05;text-wrap:balance}
-.label .meta{font-size:.76rem;color:var(--title-soft)}
-/* the words under the set take on the name's look: warm, a little faded, with faint spectrum echoes instead of flat white */
-.label h2{color:#fff3dc;text-shadow:-2px 1px 0 rgba(255,70,170,.35), 2px -1px 0 rgba(40,220,255,.32), 0 0 18px rgba(255,214,150,.18)}
-.label .num,.label .meta,.foot{color:rgba(255,236,205,.55);text-shadow:-1px 0 0 rgba(255,70,170,.25), 1px 0 0 rgba(40,220,255,.22)}
-.controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.pill{border:0;border-radius:7px;padding:9px 16px 8px;cursor:pointer;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:#2a1f15;text-shadow:0 1px 0 rgba(255,255,255,.55);display:inline-flex;align-items:center;gap:8px;
-  /* chunky ivory bakelite keys, like the push buttons on a 70s set: a raised cap on a dark plinth */
-  background:linear-gradient(180deg,#f6efdf 0%,#e6dcc6 50%,#d2c6aa 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 4px rgba(90,70,40,.18), 0 4px 0 #9a8b6c, 0 6px 0 #2b2219, 0 9px 14px rgba(0,0,0,.4);
-  transform:translateY(-3px);transition:transform .07s, box-shadow .07s, filter .2s}
-.pill:hover{filter:brightness(1.04)}
-.pill:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 3px rgba(90,70,40,.18), 0 1px 0 #9a8b6c, 0 2px 0 #2b2219, 0 3px 5px rgba(0,0,0,.35)}
-.pill.sound::before{content:'';width:7px;height:7px;border-radius:50%;background:#5a2418;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
-body.sound-on .pill.sound::before{background:#ff5a2e;box-shadow:0 0 7px #ff5a2e, inset 0 -1px 1px rgba(0,0,0,.2)}
-.pill.sound[aria-pressed="false"]::before{animation:nudge 2.4s ease-in-out infinite}
-@keyframes nudge{50%{background:#d8431f;box-shadow:0 0 6px rgba(255,90,46,.8)}}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%;font-size:.66rem;color:var(--title-soft);letter-spacing:.08em}
-.swatches{display:flex;gap:8px;align-items:center}
-.sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
-.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--night), 0 0 0 3.5px var(--title)}
-.vbox{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;background:#000;pointer-events:none;transform-origin:0 0;
-  display:flex;align-items:center;z-index:0}
-.vbox iframe,.vbox video{position:absolute;object-fit:fill;background:#000;left:0;top:0;display:block;border:0;transform-origin:0 0;filter:contrast(1.06) saturate(.88) sepia(.08) brightness(1.04)}
-/* phones: a filter on a playing video makes the browser redraw every frame by hand, which stalls playback */
-@media (pointer: coarse){
-  .vbox iframe,.vbox video{filter:none}
-  /* phones: no live blending or blurring over the moving 3D set, which makes the browser recomposite the whole screen every frame */
-  .grain{mix-blend-mode:normal;opacity:.05;animation:none}
-  .psy{mix-blend-mode:normal}
-  body .scrub{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,9,.72)}
-}
-.vbox::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--crt,1);
-  background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, rgba(0,0,0,0) 1px 3px),
-    radial-gradient(55% 35% at 30% 18%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%),
-    radial-gradient(120% 110% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6));
-  box-shadow:inset 0 0 24px rgba(0,0,0,.8)}
-.vbox[hidden]{display:none}
-/* a cut between sections in the room: the picture blinks out and back, like a hard edit */
-.vbox iframe,.vbox video{transition:none}
-/* phones: the picture is a plain canvas laid over the glass of the set */
-.glass,.glassfx{position:fixed;left:0;top:0;width:640px;height:480px;transform-origin:0 0;pointer-events:none;border-radius:48px;display:block}
-.glassfx{background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)}
-.vbox.cut iframe,.vbox.cut video{opacity:0!important;transition:none}
-/* the film's scrub bar, along the bottom of the picture when you're inside */
-.scrub{position:fixed;left:0;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;box-sizing:border-box;
-  background:rgba(10,8,6,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3e9d6;font:500 12px/1 "IBM Plex Mono",monospace;
-  opacity:0;pointer-events:none;transition:opacity .45s}
-.scrub.on{opacity:1;pointer-events:auto}
-.scrub[hidden]{display:none}
-.scrub button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;color:#ffb547;font-size:14px;border-radius:8px}
-.scrub button:focus-visible,.sctrack:focus-visible{outline:2px solid #ffb547;outline-offset:2px}
-.sctrack{position:relative;flex:1;height:28px;cursor:pointer;touch-action:none}
-.sctrack::before,.sctrack i{content:"";position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:2px}
-.sctrack::before{right:0;background:rgba(243,233,214,.25)}
-.sctrack i{width:0;background:linear-gradient(90deg,#ff7a3d,#ffb547)}
-.sctrack b{position:absolute;left:0;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff3dc;box-shadow:0 0 10px #ffb547}
-.psy{width:100%;height:100%;mix-blend-mode:screen}
-/* phone turned sideways: the film sits in a walnut set at its true shape, with a side panel for channels */
-.tvframe{position:fixed;inset:0;z-index:19;display:none;opacity:0;
-  background:radial-gradient(120% 90% at 40% 30%, rgba(255,220,180,.10), rgba(0,0,0,0) 60%),
-    repeating-linear-gradient(91deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
-    repeating-linear-gradient(88deg, rgba(255,230,200,.04) 0 1px, rgba(0,0,0,0) 1px 23px),
-    linear-gradient(180deg, #6b4428, #4a2c17);
-  box-shadow:inset 0 0 0 3px #24150a, inset 0 0 60px rgba(0,0,0,.55)}
-body.filmfull .tvframe{display:block}
-.tvf-bezel{position:absolute;border-radius:20px;background:#0b0a09;
-  box-shadow:0 0 0 3px #c9c2b1, 0 0 0 5px #6f695b, 0 0 0 7px #1a110a, 0 10px 24px rgba(0,0,0,.55), inset 0 0 18px rgba(0,0,0,.9)}
-.tvf-side{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;border-radius:8px;
-  background:linear-gradient(180deg,#e4e0d4,#b5b0a1 60%,#a39e8f);box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 4px rgba(0,0,0,.25), 0 0 0 2px #24150a}
-.tvf-ch{width:100%;text-align:center;padding:4px 0 2px;border-radius:3px;background:#0f0d09;box-shadow:inset 0 2px 6px rgba(0,0,0,.9);
-  font-family:"VT323", ui-monospace, monospace;font-size:1.35rem;line-height:1;color:#ffb547;text-shadow:0 0 8px rgba(255,170,60,.7)}
-.tvf-side .dk{width:100%;justify-content:center;padding:9px 0;font-size:.62rem}
-.tvf-side .dk[hidden]{display:none}
-.tvf-grille{flex:1;width:100%;min-height:12px;border-radius:4px;background:repeating-linear-gradient(0deg, #3a2a1c 0 2px, rgba(0,0,0,0) 2px 5px);opacity:.75}
-/* iPhones can't hide the browser bar for a website, but a short swipe up makes it tuck away, so the sideways set leaves room to scroll */
-html.lift,html.lift body{height:auto;overflow:visible}
-html.lift body{min-height:calc(100vh + 160px)}
-.tvf-tip{position:fixed;z-index:22;left:50%;top:calc(34px + env(safe-area-inset-top, 0px));transform:translateX(-50%);white-space:nowrap;pointer-events:none;
-  padding:5px 12px;border-radius:999px;background:rgba(10,10,9,.6);color:var(--title);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .6s}
-.tvf-tip.on{opacity:1}
-.draghint{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top, 0px));transform:translateX(-50%);z-index:6;pointer-events:none;
-  padding:7px 14px;border-radius:999px;background:rgba(10,10,9,.6);color:var(--title);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-  opacity:0;transition:opacity .5s}
-.draghint.on{opacity:1}
-.draghint b{display:block;font-weight:inherit;margin-top:3px;opacity:.75}
-/* an invitation on the glass to step in, until the visitor has done it once */
-.invite{position:fixed;left:0;top:0;z-index:5;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .8s;perspective:420px;text-align:center}
-/* a strip of red embossed label tape stuck to the floor, with a little arrow hopping toward the screen */
-.invite .tape{display:inline-block;padding:7px 16px 6px;font:600 .7rem/1 "IBM Plex Mono", monospace;letter-spacing:.2em;text-transform:uppercase;color:#fff4ee;
-  background:linear-gradient(180deg,#d2352b 0%,#b8231b 45%,#9a1a14 100%);
-  clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);
-  text-shadow:0 1px 0 rgba(60,0,0,.65), 0 -1px 0 rgba(255,255,255,.35);
-  transform:rotateX(38deg) rotateZ(-2.5deg);transform-origin:50% 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
-.invite .hop{display:block;color:#fff4ee;font-size:.8rem;line-height:1;margin-bottom:4px;text-shadow:0 2px 3px rgba(0,0,0,.5)}
-.neon{position:fixed;left:0;top:0;z-index:7;border:0;background:none;cursor:pointer;padding:6px 10px;white-space:nowrap;opacity:0;pointer-events:none;
-  line-height:0;transition:opacity .6s}
-.neon svg{display:block;height:clamp(24px, 6.4vw, 34px);width:auto;overflow:visible}
-.neon.on{opacity:1;pointer-events:auto;animation:neon 4.2s linear infinite}
-.neon span{display:inline-block;transform:rotate(-4deg)}
-@keyframes neon{0%,18%,22%,25%,53%,57%,100%{filter:none;opacity:1}20%,24%,55%{filter:brightness(.35) saturate(.5);opacity:.55}}
-@media (prefers-reduced-motion: reduce){ .neon.on{animation:none} }
-.invite.on{opacity:1}
-/* inside Instagram and the like: the same tape across the top, asking to open in the phone's own browser */
-.rescue{position:fixed;left:50%;top:calc(98px + env(safe-area-inset-top, 0px));transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
-.invite.escape{position:static;opacity:1;pointer-events:auto;text-decoration:none}
-/* the way out to the plain film list, put up only when the films stall or the browser is struggling */
-#filmlist{opacity:0;transition:opacity .8s;pointer-events:none}
-#filmlist.on{opacity:1;pointer-events:auto}
-.invite.escape .tape{transform:rotateZ(-2deg)}
-.invite.on .hop{animation:hop 1.1s ease-in-out infinite}
-@keyframes hop{50%{transform:translateY(-5px)}}
-.chhop{position:fixed;left:0;top:0;z-index:5;pointer-events:none;color:#d2352b;font-size:1rem;line-height:1;opacity:0;transition:opacity .8s;
-  text-shadow:0 1px 0 rgba(60,0,0,.6), 0 3px 4px rgba(0,0,0,.4)}
-.chhop.on{opacity:1}
-.chhop.on span{display:block;animation:drop 1.1s ease-in-out infinite}
-@keyframes drop{50%{transform:translateY(5px)}}
-@media (prefers-reduced-motion: reduce){ .invite.on .hop, .chhop.on span{animation:none} }
-body.filmfull .psy{opacity:0}
-.tapsound{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:21;
-  padding:7px 14px;border-radius:999px;background:rgba(10,10,9,.55);color:var(--title);font-size:.7rem;letter-spacing:.14em;
-  text-transform:uppercase;pointer-events:none;opacity:0;transition:opacity .4s}
-body.filmfull:not(.sound-on) .tapsound{opacity:1}
-.transport{display:flex;gap:6px}
-.transport[hidden], .tr[hidden]{display:none!important}
-.nogl{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--title-soft)}
-
-/* full-frame mode: the room titles step aside and a control deck slides up */
-header,.bottom{transition:opacity .5s ease, visibility 0s linear 0s}
-body.zoomed header, body.zoomed .bottom{opacity:0;visibility:hidden;transition:opacity .4s ease, visibility 0s linear .4s}
-.deck{position:fixed;left:0;right:0;bottom:0;z-index:5;visibility:hidden;opacity:0;transform:translateY(24px);
-  transition:opacity .4s ease, transform .4s ease, visibility 0s linear .4s;
-  padding-block:10px calc(10px + env(safe-area-inset-bottom, 0px));
-  padding-left:max(12px, env(safe-area-inset-left, 0px));padding-right:max(12px, env(safe-area-inset-right, 0px));
-  background:
-    repeating-linear-gradient(91deg, rgba(0,0,0,.10) 0 2px, rgba(0,0,0,0) 2px 11px),
-    linear-gradient(180deg, #6b4428, #4a2c17);
-  box-shadow:0 -1px 0 rgba(255,225,190,.18) inset, 0 -12px 30px rgba(0,0,0,.45)}
-body.zoomed .deck{visibility:visible;opacity:1;transform:none;transition:opacity .6s ease .9s, transform .6s ease .9s, visibility 0s linear 0s}
-.deck-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
-  padding:10px 12px;border-radius:8px;
-  background:linear-gradient(180deg,#e4e0d4,#b5b0a1 60%,#a39e8f);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 4px rgba(0,0,0,.25), 0 0 0 2px #24150a}
-.dk{border:0;cursor:pointer;padding:9px 12px;border-radius:5px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-  color:#ebe5d6;background:linear-gradient(#2d2925,#12100e);box-shadow:0 3px 0 #000, 0 4px 6px rgba(0,0,0,.35);
-  transition:transform .08s, box-shadow .08s;display:inline-flex;align-items:center;gap:7px}
-.dk:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
-.dk .led{width:7px;height:7px;border-radius:50%;background:#4a1c14}
-.dk[aria-pressed="true"] .led{background:#ff5a2e;box-shadow:0 0 6px #ff5a2e}
-.readout{flex:1 1 220px;min-width:0;max-width:340px;padding:7px 12px;border-radius:4px;background:#0f0d09;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.9);font-family:"VT323", ui-monospace, monospace;font-size:1.25rem;line-height:1.1;
-  color:#ffb547;text-shadow:0 0 8px rgba(255,170,60,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em}
-.readout small{display:block;font-size:.9rem;color:rgba(255,181,71,.6);text-shadow:none}
-.presets{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:4px 2px 7px}
-.key{position:relative;flex:0 0 auto;width:34px;height:40px;border:0;border-radius:4px;cursor:pointer;
-  font-size:.78rem;font-weight:500;color:#2a2117;background:linear-gradient(#f4f0e6,#c4bead);
-  box-shadow:0 4px 0 #6f695b, 0 5px 6px rgba(0,0,0,.3);transition:transform .08s, box-shadow .08s}
-.key:active{transform:translateY(3px);box-shadow:0 1px 0 #6f695b}
-.key[aria-pressed="true"]{transform:translateY(3px);box-shadow:0 1px 0 #6f695b, inset 0 2px 4px rgba(0,0,0,.25);background:linear-gradient(#e6e1d4,#b9b3a2)}
-.key::after{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(0,0,0,.15)}
-.key[aria-pressed="true"]::after{background:#e2361f;box-shadow:0 0 5px #e2361f}
-.key.dead{color:#7d7566}
-@media (max-width:520px){ .hint{display:none} }
-/* phones: three compact rows (readout, a full row of channel keys, then buttons) */
-@media (max-width:640px){
-  .deck{padding-block:8px calc(8px + env(safe-area-inset-bottom, 0px))}
-  .deck-in{gap:8px;padding:8px}
-  .presets{order:-1;flex:1 1 100%;gap:4px;padding:2px 0 5px;overflow:visible}
-  .key{flex:1 1 0;min-width:0;width:auto;height:34px;font-size:.68rem;border-radius:3px}
-  .key::after{top:3px;width:4px;height:4px;margin-left:-2px}
-  .dk{padding:8px 10px;font-size:.6rem;letter-spacing:.12em}
-  .readout{font-size:1.05rem;padding:5px 10px}
-  .readout small{font-size:.8rem}
-}
-@media (max-width:640px){ .readout{flex-basis:100%;max-width:none;order:-2} }
-@media (prefers-reduced-motion: reduce){ .grain{animation:none} .pill.sound::before{animation:none!important} }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=VT323&display=swap">
+<link rel="stylesheet" href="lab/lab.css">
 <link rel="stylesheet" href="neon-nav.css">
-</head><body>
+<style>
+/* Layout: one dim studio in 3D. Each body of work is an object standing in its own pool of light: the film TV, the
+   radio, the Kaleidobox on its plinth, an easel, a door to the lab, and an empty plinth for what comes next.
+   Hover shows the object's card; click flies the camera to it and goes in. Under the canvas, the same list as plain buttons. */
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
+#gl.over{cursor:pointer}
+.top{position:fixed;left:0;right:0;top:0;z-index:10}
+.intro{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:clamp(64px,10vh,100px);z-index:5;pointer-events:none;max-width:34ch;transition:opacity .6s}
+.intro h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(2.2rem,6vw,4rem);line-height:1;margin:8px 0 10px}
+.intro p{margin:0;font-size:.74rem;line-height:1.7;color:var(--title-soft)}
+body.inside .intro{opacity:0}
+.intro .swipe{display:none;margin-top:8px;color:var(--title)}
+@media (max-aspect-ratio: 85/100){.intro .swipe{display:block}}
 
-<canvas id="gl" aria-label="A 1970s television on a studio set. Turn the channel dial to change films."></canvas>
-<div class="vbox" id="vbox" hidden></div>
-<div class="tapsound" aria-hidden="true">Tap for sound</div>
-<div class="tvframe" id="tvframe">
-  <div class="tvf-bezel" id="tvfBezel"></div>
-  <div class="tvf-side" id="tvfSide">
-    <div class="tvf-ch" id="tvfCh" aria-live="polite">03</div>
-    <button class="dk" id="tvfUp" aria-label="Next channel">CH ▲</button>
-    <button class="dk" id="tvfDn" aria-label="Previous channel">CH ▼</button>
-    <span class="tvf-grille" aria-hidden="true"></span>
-    <button class="dk" id="tvfFull" aria-label="Full screen" hidden>Full</button>
-  </div>
-</div>
-<div class="draghint" id="draghint" aria-hidden="true"></div>
-<div class="invite" id="invite" aria-hidden="true"></div>
-<div class="rescue"><a class="invite escape" id="escape" hidden></a><a class="invite escape" id="filmlist" href="films/" tabindex="-1"><span class="tape">Trouble playing? See the film list ↗</span></a></div>
-<div class="invite" id="chinvite" aria-hidden="true"><span class="tape">◂ Change the channel ▸</span></div>
-<div class="chhop" id="hopL" aria-hidden="true"><span>▼</span></div><div class="chhop" id="hopR" aria-hidden="true"><span>▼</span></div>
-<button class="neon" id="neon" aria-label="Turn sound on"><span><svg data-word="TURN SOUND ON" aria-hidden="true"></svg></span></button>
-<div class="draghint" id="taphint" style="z-index:31">Tap for sound</div>
-<div class="scrub" id="scrub" hidden><button id="scPlay" aria-label="Pause">❚❚</button><span id="scA">0:00</span><div class="sctrack" id="scTrack" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="100"><i id="scFill"></i><b id="scKnob"></b></div><span id="scB">0:00</span></div>
-<div class="tvf-tip" id="tvfTip" aria-hidden="true">Swipe up to hide the browser bar</div>
-<canvas class="fx psy" id="psy" aria-hidden="true"></canvas>
-<div class="fx vignette"></div>
-<div class="fx grain" id="grain"></div>
-<div class="fx curtain" id="curtain"></div>
+/* gallery cards that ride on the objects */
+.tag{position:fixed;left:0;top:0;z-index:6;transform:translate(-50%,-100%);pointer-events:none;text-align:center;white-space:nowrap;opacity:.5;transition:opacity .35s}
+.tag b{display:block;font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(1rem,1.8vw,1.35rem);color:#fff3dc;text-shadow:0 2px 12px rgba(0,0,0,.8),-1px 0 0 rgba(255,70,170,.3),1px 0 0 rgba(40,220,255,.28)}
+.tag span{display:block;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--title-soft);text-shadow:0 1px 8px rgba(0,0,0,.9);margin-top:3px}
+.tag.on{opacity:1}
+body.inside .tag{opacity:0}
 
-<div class="ui">
-  <header>
-    <h1 class="name"><span class="sr">Colin Blackshear</span><svg id="wordmark" aria-hidden="true"></svg></h1>
-    <nav class="sections" aria-label="Sections">
-      <a href="#films" data-ch="2"><span class="sr">Films</span><svg data-word="FILMS" aria-hidden="true"></svg></a>
-      <a href="music/"><span class="sr">Music</span><svg data-word="MUSIC" aria-hidden="true"></svg></a>
-      <a href="lab/"><span class="sr">Interactive</span><svg data-word="INTERACTIVE" aria-hidden="true"></svg></a>
-    </nav>
-  </header>
-  <div class="bottom">
-    <div class="label" aria-live="polite">
-      <span class="num" id="lNum">Channel 2</span>
-      <h2 id="lTitle">Selected Work</h2>
-      <span class="meta" id="lMeta">Reel cut to music</span>
-    </div>
-    <div class="controls">
-      <button class="pill" id="prev" aria-label="Previous channel">‹ Ch</button>
-      <button class="pill sound" id="sound" aria-pressed="false">Sound off</button>
-      <button class="pill" id="next" aria-label="Next channel">Ch ›</button>
-      <button class="pill tr" id="trPrev" hidden aria-label="Previous track">‹ Track</button>
-      <button class="pill tr" id="trNext" hidden aria-label="Next track">Track ›</button>
-    </div>
-    <div class="foot">
-      <span class="hint"></span>
-      <div class="swatches" id="swatches" aria-label="Wall color"></div>
-    </div>
-  </div>
-</div>
+/* the plain list of rooms, for keyboards, screen readers and anyone who would rather not hunt */
+.index{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 4px;padding:10px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,rgba(8,8,8,.75));transition:opacity .5s}
+.index button{appearance:none;border:1px solid transparent;background:none;border-radius:999px;padding:6px 12px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--title-soft);cursor:pointer;transition:color .3s,border-color .3s}
+.index button:hover,.index button.on{color:var(--title);border-color:var(--line)}
+body.inside .index{opacity:0;pointer-events:none}
 
-<div class="deck" id="deck" aria-hidden="true">
-  <div class="deck-in">
-    <button class="dk" id="back" aria-label="Back to the room">◂ Room</button>
-    <div class="readout" id="readout" aria-live="polite">CH 02 · SELECTED WORK</div>
-    <div class="presets" id="presets" aria-label="Channels"></div>
-    <div class="transport" id="transport" hidden>
-      <button class="dk" id="dtPrev" aria-label="Previous track">◂◂</button>
-      <button class="dk" id="dtPlay" aria-label="Play or pause">▶</button>
-      <button class="dk" id="dtNext" aria-label="Next track">▸▸</button>
-    </div>
-    <button class="dk" id="dvol" aria-pressed="false"><span class="led"></span>Sound</button>
-    <button class="dk" id="dpow" aria-pressed="true"><span class="led"></span>Power</button>
-  </div>
+/* a quiet card for the pieces that aren't hung yet */
+.card{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(6,6,6,.55);opacity:0;transition:opacity .4s}
+.card.open{opacity:1}
+.card > div{max-width:430px;background:#14110d;border:1px solid var(--line);border-radius:12px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.card h2{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:2.2rem;margin:4px 0 10px;line-height:1}
+.card p{font-size:.76rem;line-height:1.75;color:var(--title-soft);margin:0 0 18px}
+.card button{appearance:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--title);padding:8px 16px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60;transition:opacity .45s}
+.fade.on{opacity:1}
+.nogl{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:.8rem;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="top">
+  <a class="home wm" href="./"><span class="sr">Colin Blackshear</span><svg data-wordmark aria-hidden="true"></svg></a>
+  <nav class="sections" aria-label="Sections">
+    <a href="tv/#films"><span class="sr">Films</span><svg data-word="FILMS" aria-hidden="true"></svg></a>
+    <a href="music/"><span class="sr">Music</span><svg data-word="MUSIC" aria-hidden="true"></svg></a>
+    <a href="lab/"><span class="sr">Interactive</span><svg data-word="INTERACTIVE" aria-hidden="true"></svg></a>
+  </nav>
 </div>
+<div class="intro">
+  <span class="eyebrow">Come in</span>
+  <h1>The studio</h1>
+  <p>Films, sound, paint and the machines I build. Everything in here is a door. Pick something up.</p>
+  <p class="swipe">Swipe to look around the room.</p>
+</div>
+<nav class="index" aria-label="In the studio" id="index"></nav>
+<div class="card" id="card" hidden role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div>
+  <span class="eyebrow" id="cardEyebrow"></span><h2 id="cardTitle"></h2><p id="cardText"></p><button id="cardBack">Back to the studio</button>
+</div></div>
+<div class="fade" id="fade"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="studio/kaleidobox.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, PHONE = matchMedia('(pointer: coarse)').matches;
 
-/* =========================================================
-   WORDMARK: Colin's name, hand-drawn as one neon pen line (cap height 100)
-   ========================================================= */
-const GLYPHS = {
-  C: { w: 74, d: 'M62 24 A34 34 0 1 0 62 76' },
-  O: { w: 80, d: 'M6 50 A34 34 0 1 1 74 50 A34 34 0 1 1 6 50' },
-  L: { w: 60, d: 'M8 4 V96 H56' },
-  I: { w: 16, d: 'M8 4 V96' },
-  N: { w: 70, d: 'M8 96 V4 L62 96 V4' },
-  B: { w: 70, d: 'M8 96 V4 H36 A23 23 0 0 1 36 50 H8 M36 50 H42 A23 23 0 0 1 42 96 H8' },
-  A: { w: 72, d: 'M4 96 L36 4 L68 96 M17 60 H55' },
-  K: { w: 66, d: 'M8 4 V96 M60 4 L8 60 M27 41 L62 96' },
-  S: { w: 68, d: 'M60 18 C50 4 10 2 10 27 C10 50 62 46 62 72 C62 99 16 101 6 82' },
-  H: { w: 70, d: 'M8 4 V96 M62 4 V96 M8 50 H62' },
-  E: { w: 60, d: 'M56 4 H8 V96 H56 M8 50 H46' },
-  R: { w: 68, d: 'M8 96 V4 H38 A24 24 0 0 1 38 52 H8 M32 52 L62 96' },
-};
-function wordLayout(text, gap = 16, space = 40) {
-  const out = []; let x = 0;
-  for (const ch of text) { if (ch === ' ') { x += space; continue; } out.push({ x, g: GLYPHS[ch] }); x += GLYPHS[ch].w + gap; }
-  return { glyphs: out, width: x - gap };
-}
-const WORD = wordLayout('COLIN BLACKSHEAR');
-(() => {
-  const svg = $('wordmark'), NS = 'http://www.w3.org/2000/svg', pad = 26;
-  const mk = (t, a, parent) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
-  svg.setAttribute('viewBox', `${-pad} ${-pad} ${WORD.width + pad * 2} ${100 + pad * 2}`);
-  const defs = mk('defs', {}, svg);
-  const spec = mk('linearGradient', { id: 'wmSpec', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: WORD.width, y2: 0 }, defs);
-  for (let i = 0; i <= 6; i++) mk('stop', { offset: i / 6, 'stop-color': `hsl(${i * 55},100%,62%)` }, spec);
-  const sheen = mk('linearGradient', { id: 'wmSheen', gradientUnits: 'userSpaceOnUse', x1: -300, y1: 0, x2: 0, y2: 0 }, defs);
-  [['0', '#fff3dc'], ['.45', '#fff3dc'], ['.5', '#ffffff'], ['.55', '#fff3dc'], ['1', '#fff3dc']].forEach(([o, c]) => mk('stop', { offset: o, 'stop-color': c }, sheen));
-  mk('filter', { id: 'wmBlur', x: '-20%', y: '-80%', width: '140%', height: '260%' }, defs).appendChild(document.createElementNS(NS, 'feGaussianBlur')).setAttribute('stdDeviation', 7);
-  const group = (attrs) => { const g = mk('g', Object.assign({ fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, attrs), svg);
-    const paths = WORD.glyphs.flatMap(({ x, g: gl }) => gl.d.split(/(?=M)/).map(d => mk('path', { d, transform: `translate(${x} 0)`, pathLength: 1, 'stroke-dasharray': 1 }, g)));
-    paths.g = g; return paths; };
-  // echoes: spectrum copies of the pen line that trail behind it as it writes, then sway like afterimages
-  const echoes = [5, 4, 3, 2, 1].map(k => ({ k, paths: group({ stroke: `hsl(${k * 52 + 10},100%,62%)`, 'stroke-width': 3.6, opacity: 1 - k * .12 }) }));
-  const halo = group({ stroke: 'url(#wmSpec)', 'stroke-width': 11, filter: 'url(#wmBlur)', opacity: .45 });
-  const line = group({ stroke: 'url(#wmSheen)', 'stroke-width': 3.6 });
-  const n = line.length, born = performance.now(), DRAW = reduce ? 0 : 3.2, DELAY = reduce ? 0 : .6;
-  const tick = now => {
-    const t = (now - born) / 1000 - DELAY;
-    for (let i = 0; i < n; i++) {
-      const k = DRAW ? Math.min(1, Math.max(0, (t - i * (DRAW / n)) / .5)) : 1;
-      line[i].style.strokeDashoffset = 1 - k; halo[i].style.strokeDashoffset = 1 - k;
-      for (const e of echoes) {
-        const ke = DRAW ? Math.min(1, Math.max(0, (t - e.k * .14 - i * (DRAW / n)) / .5)) : 1;
-        e.paths[i].style.strokeDashoffset = 1 - ke;
-      }
-    }
-    const a = reduce ? .8 : now / 1600;
-    for (const e of echoes) e.paths.g.setAttribute('transform', `translate(${Math.cos(a + e.k * .2) * e.k * 7.5} ${Math.sin(a * 1.3 + e.k * .2) * e.k * 5.5})`);
-    if (!reduce) {
-      spec.setAttribute('gradientTransform', `translate(${Math.sin(now / 2400) * WORD.width * .35} 0)`);
-      const sweep = ((now / 1000) % 8) / 1.6;   // a glint runs along the line every 8 seconds
-      sheen.setAttribute('gradientTransform', `translate(${sweep * (WORD.width + 600)} 0)`);
-    }
-    if (!reduce || t < DRAW + 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-})();
-const BPM = 96, BEAT = 60 / BPM, STEP = BEAT / 4;
-const STATIC_MS = reduce ? 100 : 160;
-
-/* film grain overlay texture */
-(() => {
-  const c = document.createElement('canvas'); c.width = c.height = 160;
-  const x = c.getContext('2d'), id = x.createImageData(160, 160);
-  for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255 | 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
-  x.putImageData(id, 0, 0); $('grain').style.backgroundImage = `url(${c.toDataURL()})`;
-})();
-
-/* =========================================================
-   PICTURE: what plays on the tube (placeholder "footage")
-   ========================================================= */
-const W = 640, H = 480;
-const src = document.createElement('canvas'); src.width = W; src.height = H;
-const ctx = src.getContext('2d');
-const out = document.createElement('canvas'); out.width = W; out.height = H;
-const octx = out.getContext('2d');
-
-const WORKS = [
-  { ch: 3, title: 'Punto Del Norte',   kind: 'The Creamery Studio - Quinn McCarthy',         year: '',     role: '',                  scene: waves,   root: 54, vimeo: '508997259',
-    hls: 'https://player.vimeo.com/external/508997259.m3u8?s=130181c2a2ab7e9a7555d8e62be5de36b5aad0d6&logging=false' },
-  { ch: 4, title: '000',           kind: 'Film',         year: '',     role: '',                  scene: waves,   root: 57, vimeo: '628896953', vol: .76, picture: 2.4,
-    hls: 'https://player.vimeo.com/external/628896953.m3u8?s=173ce5c72eb76a65ef1013067f648b42a72434c1&logging=false' },
-  { ch: 5, title: 'Second Nature', kind: 'Sector 9 · Film', year: '',  role: '',                  scene: road,    root: 50, vimeo: '20973698', vol: .67,
-    hls: 'https://player.vimeo.com/external/20973698.m3u8?s=050e3294ee65d5c6c678d4cc387c8274e2768bfd&logging=false' },
-  { ch: 6, title: 'Free Ride',     kind: 'Film',         year: '',     role: '',                  scene: fog,     root: 53, vimeo: '19586969',
-    hls: 'https://player.vimeo.com/external/19586969.m3u8?s=c00e950a2fc3d3adac200de56c891b22811b54fd&logging=false', aspect: 4 / 3 },
-  { ch: 7, title: 'Remio',         kind: 'Film',         year: '',     role: '',                  scene: sunset,  root: 55, vimeo: '54697211',
-    hls: 'https://player.vimeo.com/external/54697211.m3u8?s=03e66d48081f2e040eb00d9730590b9c3d6959a3&logging=false' },
-  { ch: 8, title: 'BlackLightMoon', kind: 'Film',        year: '',     role: '',                  scene: windows, root: 48, vimeo: '1238949968', vol: .34,
-    hls: 'https://player.vimeo.com/external/1238949968.m3u8?s=a0793d41b6549e58290517cc049fdd0c0e1fd69c&logging=false', picture: 2.39 },
-  { ch: 9, title: 'The Bread Bejkr', kind: 'Film',       year: '',     role: '',                  scene: leaks,   root: 52, vimeo: '71693536',
-    hls: 'https://player.vimeo.com/external/71693536.m3u8?s=0d3900e341812c9d2d04d7cc87cc28a13a56ac2f&logging=false' },
-  { ch: 10, title: 'No Way Back', kind: 'Ari Marcopoulos for Yves Saint Laurent',         year: '',     role: '',                  scene: fog,     root: 51, vimeo: '26596460',
-    hls: 'https://player.vimeo.com/external/26596460.m3u8?s=2044c0830ee744f0968e0a6abe092a370945dfad&logging=false' },
-  { ch: 11, title: 'The Brothers Comatose', kind: 'The Scout',         year: '',     role: '',                  scene: sunset,  root: 49, vimeo: '41215889',
-    hls: 'https://player.vimeo.com/external/41215889.m3u8?s=4b86d8cf6593c46eb40c4a35791d2b6adf67ef25&logging=false' },
+/* What's in the room. To add a piece: give it an id here and build its object below (or reuse 'plinth').
+   go: a page to walk into; card: a note for something not hung yet; open: 'kaleidobox' for the teaser. */
+const PIECES = [
+  { id: 'films',  name: 'Films',            sub: 'The TV · ten channels',      go: 'tv/#films' },
+  { id: 'music',  name: 'Music',            sub: 'The radio',                  go: 'music/' },
+  { id: 'kbox',   name: 'The Kaleidobox',   sub: 'A groove station · play it', open: 'kaleidobox' },
+  { id: 'paint',  name: 'Painting & drawing', sub: 'The easel',
+    card: ['On the easel', 'Painting & drawing', 'The canvases are still drying. Paintings, drawings and sketchbooks will hang here soon.'] },
+  { id: 'lab',    name: 'The lab',          sub: 'Interactive experiments',    go: 'lab/' },
+  { id: 'next',   name: 'Next',             sub: 'An empty plinth',
+    card: ['Empty plinth', 'What’s next', 'This spot is kept clear for the next piece. Experiments in new media land here first.'] },
 ];
-// the music channel always sits right after the last film, so a new film pushes it along
-const MUSIC_CH = Math.max(...WORKS.map(w => w.ch)) + 1;
-/* placeholder songs, synthesized live; real tracks would be audio files */
-/* placeholder tracks, synthesized live in the underground style of the intro; real tracks would be audio files.
-   key: semitones from F minor. kick: 'four' to the floor or broken 'electro'. */
-const TRACKS = [
-  { title: 'Basement Hours',  bpm: 120, key: -2, kick: 'four',   acid: false, stab: 'dub',    sub: true },
-  // spares, kept for later: { title: 'Concrete Garden', bpm: 132, key: 3, kick: 'electro', acid: true, stab: 'sparse', snare: true },
-  //   { title: 'Night Static', bpm: 112, key: -5, kick: 'four', acid: false, stab: 'none', sub: true, bleeps: true, crackle: true },
-];
-const INTRO = { bpm: 124, key: 0, kick: 'four', acid: true, stab: 'sparse' };
-let trackIdx = 0, trackAt = 0;
-// after the films: the music channel, one channel of static, the stand-by card, then round to channel 2 again
-const BARS_CH = MUSIC_CH + 2, CH_N = BARS_CH - 1, CH_STEP = Math.PI * 2 / CH_N;
-const kindOf = c => c === 2 ? 'montage' : c === BARS_CH ? 'bars' : c === MUSIC_CH ? 'music' : (WORKS.find(w => w.ch === c) ? 'work' : 'snow');
-const metaOf = w => [w.kind, w.year, w.role].filter(Boolean).join(' · ');
-function hash(a, b) { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
 
-function waves(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#0b2129'); g.addColorStop(.5, '#3a6667'); g.addColorStop(1, '#081619');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const mg = ctx.createRadialGradient(470, 120, 0, 470, 120, 140);
-  mg.addColorStop(0, 'rgba(240,236,214,.35)'); mg.addColorStop(1, 'rgba(240,236,214,0)');
-  ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(244,240,220,.9)'; ctx.beginPath(); ctx.arc(470, 120, 30, 0, 7); ctx.fill();
-  for (let i = 0; i < 6; i++) {
-    ctx.beginPath(); ctx.moveTo(0, H);
-    for (let x = 0; x <= W; x += 8) ctx.lineTo(x, 230 + i * 44 + Math.sin(x * .011 * (1 + i * .25) + t * (.5 + i * .18)) * (8 + i * 5));
-    ctx.lineTo(W, H); ctx.closePath();
-    ctx.fillStyle = `rgba(${10 + i * 5},${42 + i * 9},${50 + i * 7},${.55 + i * .07})`; ctx.fill();
-  }
-}
-function road(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#04050c'); g.addColorStop(.42, '#2a1838'); g.addColorStop(.43, '#0a090e'); g.addColorStop(1, '#131116');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const hz = 205;
-  ctx.fillStyle = 'rgba(255,140,80,.25)'; ctx.fillRect(0, hz - 6, W, 6);
-  ctx.fillStyle = '#1b191f'; ctx.beginPath(); ctx.moveTo(300, hz); ctx.lineTo(340, hz); ctx.lineTo(W + 200, H); ctx.lineTo(-200, H); ctx.fill();
-  for (let k = 0; k < 14; k++) {
-    const z = ((k / 14) + t * .45) % 1, p = z * z, y = hz + p * (H - hz), w = 2 + p * 16, h = 1 + p * 34;
-    ctx.fillStyle = `rgba(245,214,120,${.3 + p * .7})`; ctx.fillRect(320 - w / 2, y, w, h);
-  }
-  for (let k = 0; k < 5; k++) {
-    const z = ((k / 5) + t * .3) % 1, p = z * z, y = hz + p * (H - hz) - p * 260, xo = 30 + p * 420;
-    for (const s of [-1, 1]) {
-      const x = 320 + s * xo, r = 6 + p * 90, lg = ctx.createRadialGradient(x, y, 0, x, y, r);
-      lg.addColorStop(0, 'rgba(255,170,90,.9)'); lg.addColorStop(1, 'rgba(255,120,60,0)');
-      ctx.fillStyle = lg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-  }
-}
-const FOG = Array.from({ length: 28 }, (_, i) => ({ x: hash(i, 1) * W, y: 120 + hash(i, 2) * 360, r: 60 + hash(i, 3) * 140, s: 6 + hash(i, 4) * 18 }));
-function fog(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#9aa299'); g.addColorStop(1, '#525a55');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const fx = 320 + Math.sin(t * .2) * 24, a = .55 + Math.sin(t * .35) * .2;
-  ctx.fillStyle = `rgba(26,30,28,${a})`;
-  ctx.beginPath(); ctx.arc(fx, 232, 15, 0, 7); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(fx - 26, 380); ctx.quadraticCurveTo(fx - 22, 256, fx, 252); ctx.quadraticCurveTo(fx + 22, 256, fx + 26, 380); ctx.fill();
-  for (const p of FOG) {
-    const x = (p.x + t * p.s) % (W + 300) - 150, rg = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.r);
-    rg.addColorStop(0, 'rgba(225,230,222,.32)'); rg.addColorStop(1, 'rgba(225,230,222,0)');
-    ctx.fillStyle = rg; ctx.fillRect(x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-  }
-}
-function sunset(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, 290);
-  g.addColorStop(0, '#eea85a'); g.addColorStop(.6, '#d85c45'); g.addColorStop(1, '#662a47');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 290);
-  const sy = 200 + (t * 4) % 70, sg = ctx.createRadialGradient(320, sy, 0, 320, sy, 170);
-  sg.addColorStop(0, 'rgba(255,236,170,.9)'); sg.addColorStop(.3, 'rgba(255,200,120,.35)'); sg.addColorStop(1, 'rgba(255,160,90,0)');
-  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, 290);
-  ctx.fillStyle = '#ffe3a1'; ctx.beginPath(); ctx.arc(320, sy, 46, 0, 7); ctx.fill();
-  ctx.fillStyle = '#28142c'; ctx.fillRect(0, 290, W, H - 290);
-  for (let y = 294; y < H; y += 6) {
-    const k = (y - 290) / (H - 290), w = (60 + 120 * k) * (.6 + .4 * Math.sin(y * .7 + t * 3));
-    ctx.fillStyle = `rgba(255,${170 - k * 60 | 0},${100 - k * 40 | 0},${.75 - k * .5})`;
-    ctx.fillRect(320 - w / 2 + Math.sin(y + t * 2) * 6, y, w, 2);
-  }
-  ctx.fillStyle = '#1a0e1d'; const bx = 120 + (t * 6) % 460;
-  ctx.beginPath(); ctx.moveTo(bx, 286); ctx.lineTo(bx + 4, 240); ctx.lineTo(bx + 24, 284); ctx.fill(); ctx.fillRect(bx - 8, 285, 36, 4);
-}
-function windows(t) {
-  ctx.fillStyle = '#090c16'; ctx.fillRect(0, 0, W, H);
-  const s = 1 + (t * .012) % .25;
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2);
-  ctx.fillStyle = '#151926'; ctx.fillRect(110, 40, 420, 460);
-  for (let j = 0; j < 11; j++) for (let i = 0; i < 9; i++) {
-    const lit = hash(i, j * 3 + Math.floor(t * .4 + hash(j, i) * 9)) > .55, x = 130 + i * 44, y = 60 + j * 40;
-    ctx.fillStyle = lit ? `rgba(246,${190 + hash(i, j) * 40 | 0},110,${.55 + hash(j, i) * .4})` : '#0e111a';
-    ctx.fillRect(x, y, 30, 24);
-    if (lit && i === 4 && j === 5) { ctx.fillStyle = 'rgba(20,14,10,.85)'; ctx.fillRect(x + 11, y + 6, 8, 18); ctx.beginPath(); ctx.arc(x + 15, y + 5, 4, 0, 7); ctx.fill(); }
-  }
-  ctx.restore();
-}
-function leaks(t) {
-  ctx.fillStyle = '#120909'; ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'lighter';
-  const cols = ['255,70,40', '255,150,40', '220,40,120', '255,210,140'];
-  for (let i = 0; i < 4; i++) {
-    const x = 320 + Math.sin(t * (.3 + i * .11) + i) * 260, y = 240 + Math.cos(t * (.23 + i * .07) + i * 2) * 170, r = 160 + i * 40;
-    const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, `rgba(${cols[i]},.55)`); rg.addColorStop(1, `rgba(${cols[i]},0)`);
-    ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#050303';
-  for (let y = -40; y < H; y += 36) { const o = (t * 60) % 36; ctx.fillRect(14, y + o, 18, 22); ctx.fillRect(W - 32, y + o, 18, 22); }
-}
-function bars() {
-  const c = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'], bw = W / 7;
-  c.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(i * bw, 0, bw + 1, H * .66); });
-  ['#0000c0', '#131313', '#c000c0', '#131313', '#00c0c0', '#131313', '#c0c0c0'].forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(i * bw, H * .66, bw + 1, H * .08); });
-  ctx.fillStyle = '#101010'; ctx.fillRect(0, H * .74, W, H * .26);
-  ctx.fillStyle = '#f2f2f2'; ctx.textAlign = 'center';
-  ctx.font = '40px "VT323", monospace'; ctx.fillText('PLEASE STAND BY', W / 2, H * .85);
-  ctx.font = '22px "VT323", monospace'; ctx.fillText('MORE FILMS COMING  ·  COLINBLACKSHEAR.COM', W / 2, H * .93);
-}
-const sn = document.createElement('canvas'); sn.width = 160; sn.height = 120;
-const sctx = sn.getContext('2d'), sid = sctx.createImageData(160, 120);
-function snow(t) {
-  const d = sid.data;
-  for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
-  sctx.putImageData(sid, 0, 0); ctx.drawImage(sn, 0, 0, W, H);
-  const y = (t * 110) % (H + 120) - 60, g = ctx.createLinearGradient(0, y - 50, 0, y + 50);
-  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, y - 50, W, 100);
-}
-function titleCard(main, sub, lt, dur) {
-  ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = Math.max(0, Math.min(1, lt / .6, (dur - lt) / .5));
-  ctx.fillStyle = '#f3efe4'; ctx.textAlign = 'center';
-  ctx.font = 'italic 60px "Instrument Serif", Georgia, serif'; ctx.fillText(main, W / 2, H / 2 + 6);
-  ctx.font = '500 13px "IBM Plex Mono", monospace'; ctx.fillText(sub.split('').join('  '), W / 2, H / 2 + 44);
-  ctx.globalAlpha = 1;
-}
-function burnIn(text, a) {
-  ctx.globalAlpha = a; ctx.textAlign = 'left'; ctx.font = '22px "VT323", monospace';
-  ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillText(text, 52, H - 46);
-  ctx.fillStyle = '#f6e7b8'; ctx.fillText(text, 50, H - 48); ctx.globalAlpha = 1;
-}
-/* the reel opens on a different line each time round, hand-lettered in the round like a mandala page */
-const SAYINGS = [
-  'Be here. Now playing.',
-  'Only this frame.',
-  'All light, passing through.',
-  'The light remembers.',
-  'Watch. That is enough.',
-];
-/* Channel 2 is a hallucination: a slow kaleidoscope of melting colour, painted small and blown up soft */
-const HW = 80, HH = 60, hallu = document.createElement('canvas'); hallu.width = HW; hallu.height = HH;
-const hctx = hallu.getContext('2d'), himg = hctx.createImageData(HW, HH);
-function hallucinate(t) {
-  const d = himg.data, s = reduce ? 4 : t;
-  const cx = Math.sin(s * .23) * .22, cy = Math.cos(s * .19) * .16;
-  for (let y = 0; y < HH; y++) for (let x = 0; x < HW; x++) {
-    const u = x / HW - .5, v = (y / HH - .5) * .75, r = Math.hypot(u, v), a = Math.atan2(v, u);
-    // six-fold mirror, turning slowly, over ripples that breathe out from a wandering eye
-    const k = Math.abs(((a * 3 / Math.PI + s * .04) % 1 + 1) % 1 - .5);
-    const f = Math.sin(r * 17 - s * 1.2) + Math.sin(k * 8 + r * 7 + s * .6) + Math.sin((u - v) * 6 + s * .35)
-      + Math.sin(Math.hypot(u - cx, v - cy) * 15 - s * .9);
-    const h = f * .95 + s * .22 + r * 2.5, lit = .55 + .45 * Math.sin(f * 1.3 + s * .5), i = (y * HW + x) * 4;
-    d[i] = (120 + 120 * Math.sin(h)) * lit; d[i + 1] = (105 + 105 * Math.sin(h + 2.2)) * lit; d[i + 2] = (125 + 125 * Math.sin(h + 4.3)) * lit; d[i + 3] = 255;
-  }
-  hctx.putImageData(himg, 0, 0);
-  ctx.imageSmoothingEnabled = true; ctx.drawImage(hallu, 0, 0, W, H);
-  const g = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 430);
-  g.addColorStop(0, 'rgba(0,0,0,.1)'); g.addColorStop(1, 'rgba(0,0,0,.8)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-}
-function sayingCard(line, sub, lt, dur) {
-  const fade = Math.max(0, Math.min(1, (lt - .5) / 1.4, (dur - lt) / 1.2));
-  const g = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 260);
-  g.addColorStop(0, `rgba(0,0,0,${.45 * fade})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = fade; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.shadowColor = 'rgba(255,214,150,.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#fff6e4';
-  ctx.font = 'italic 46px "Instrument Serif", Georgia, serif';
-  ctx.fillText(line, W / 2, H / 2 - (sub ? 14 : 0) + (1 - fade) * 6);
-  if (sub) { ctx.shadowBlur = 8; ctx.font = '24px "VT323", monospace'; ctx.fillStyle = '#ffd9a0'; ctx.fillText(sub, W / 2, H / 2 + 34); }
-  ctx.shadowBlur = 0; ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
-}
-function drawMontage(t) {
-  hallucinate(t);
-  // a saying, then the invitation to turn the dial, round and round
-  const lt = t % 16, n = Math.floor(t / 16);
-  if (lt < 8) sayingCard(SAYINGS[n % SAYINGS.length], '', lt, 8);
-  else sayingCard('Change the channel', '◂  TURN THE DIAL  ▸', lt - 8, 8);
-}
-function drawWork(w, t) {
-  if (w.vimeo && !vimeoBlocked) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); return; }  // the Vimeo player sits over the glass
-  if (w.vimeo) { vimeoCard(w, t); return; }
-  if (t < 2.6) { titleCard(w.title, [w.kind, w.year].filter(Boolean).join(' · ').toUpperCase(), t, 2.6); return; }
-  w.scene(t);
-  if (t < 9) burnIn([w.title, w.role].filter(Boolean).join('  ·  ').toUpperCase(), Math.min(1, (9 - t) / 1.5));
-}
-function vimeoCard(w, t) {
-  ctx.fillStyle = '#07090b'; ctx.fillRect(0, 0, W, H);
-  ctx.textAlign = 'center'; ctx.fillStyle = '#f3efe4';
-  ctx.font = 'italic 64px "Instrument Serif", Georgia, serif'; ctx.fillText(w.title, W / 2, H / 2 - 10);
-  ctx.font = '26px "VT323", monospace'; ctx.fillStyle = '#ffb547';
-  ctx.fillText(`VIMEO ${w.vimeo}`, W / 2, H / 2 + 34);
-  ctx.globalAlpha = .55 + .45 * Math.sin(t * 3); ctx.fillStyle = '#d8d2c2';
-  ctx.font = '500 13px "IBM Plex Mono", monospace'; ctx.fillText('PLAYS ON THE LIVE SITE · NOT IN THIS PREVIEW', W / 2, H / 2 + 74);
-  ctx.globalAlpha = 1;
-}
-const freqData = new Uint8Array(512), waveData = new Uint8Array(1024);
-function drawMusic(t) {
-  const g = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 420);
-  g.addColorStop(0, '#1c130a'); g.addColorStop(1, '#070504');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const live = soundOn && analyser;
-  if (live) { analyser.getByteFrequencyData(freqData); analyser.getByteTimeDomainData(waveData); }
-  const n = 48, bw = (W - 120) / n;
-  for (let i = 0; i < n; i++) {
-    const v = live ? freqData[Math.floor(Math.pow(i / n, 1.6) * 200) + 1] / 255 : .03 + .02 * Math.sin(t * 2 + i * .5);
-    const h = 6 + v * 105;
-    for (let y = 0; y < h; y += 7) {
-      ctx.fillStyle = `rgba(255,${181 - y * .5 | 0},71,${.35 + .65 * (y / 160)})`;
-      ctx.fillRect(60 + i * bw, H - 70 - y, bw - 3, 5);
-    }
-  }
-  ctx.strokeStyle = 'rgba(166,255,146,.85)'; ctx.lineWidth = 2; ctx.shadowColor = 'rgba(140,255,120,.8)'; ctx.shadowBlur = 8;
-  ctx.beginPath();
-  for (let x = 0; x <= W - 120; x += 4) {
-    const v = live ? (waveData[Math.floor(x / (W - 120) * 1023)] - 128) / 128 : Math.sin(x * .05 + t * 4) * .03;
-    ctx.lineTo(60 + x, 150 + v * 70);
-  }
-  ctx.stroke(); ctx.shadowBlur = 0;
-  const tr = TRACKS[trackIdx];
-  ctx.textAlign = 'left'; ctx.fillStyle = '#ffb547'; ctx.font = '26px "VT323", monospace';
-  ctx.fillText(`MUSIC  ·  TRACK ${trackIdx + 1}/${TRACKS.length}`, 60, 58);
-  ctx.fillStyle = '#f3efe4'; ctx.font = 'italic 46px "Instrument Serif", Georgia, serif'; ctx.fillText(tr.title, 60, 262);
-  ctx.font = '500 13px "IBM Plex Mono", monospace'; ctx.fillStyle = 'rgba(243,239,228,.6)';
-  if (soundOn) { const e = Math.max(0, (performance.now() - trackAt) / 1000); ctx.fillText(`▶ ${Math.floor(e / 60)}:${String(Math.floor(e % 60)).padStart(2, '0')}  ·  ${tr.bpm} BPM  ·  UNDERGROUND`, 62, 290); }
-  else { ctx.globalAlpha = .5 + .5 * Math.sin(t * 3); ctx.fillText('TURN UP THE VOLUME TO LISTEN', 62, 290); ctx.globalAlpha = 1; }
-}
-/* film print look: gate weave, diffusion, halation */
-const canFilter = 'filter' in octx;
-const prevPic = document.createElement('canvas'); prevPic.width = W; prevPic.height = H;
-const prevCtx = prevPic.getContext('2d');
-let tracerKick = -1e9;
-function composePicture(isSnow) {
-  octx.filter = 'none'; octx.globalCompositeOperation = 'source-over'; octx.globalAlpha = 1;
-  if (isSnow || !canFilter) { octx.drawImage(src, 0, 0); return; }
-  const wx = reduce ? 0 : (Math.random() - .5) * 1.4, wy = reduce ? 0 : (Math.random() - .5) * 1.8;
-  octx.filter = 'blur(0.6px) contrast(1.06) saturate(0.88) sepia(0.08)';
-  octx.drawImage(src, wx - 2, wy - 2, W + 4, H + 4);
-  octx.filter = 'blur(10px) brightness(1.2)';
-  octx.globalCompositeOperation = 'screen'; octx.globalAlpha = .28;
-  octx.drawImage(src, 0, 0);
-  // tracers: the last frame lingers, hue-shifted, strongest right after a channel change
-  const kick = Math.exp(-(performance.now() - tracerKick) / 700), amt = reduce ? 0 : .35 + .5 * kick;
-  octx.filter = `hue-rotate(${40 + 120 * kick}deg) saturate(1.6)`;
-  octx.globalCompositeOperation = 'lighten'; octx.globalAlpha = amt;
-  octx.drawImage(prevPic, wx * 3, wy * 3);
-  octx.filter = 'none'; octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over';
-  prevCtx.globalAlpha = .3; prevCtx.drawImage(src, 0, 0); prevCtx.globalAlpha = 1;  // a slow running average of past frames
-}
-
-/* =========================================================
-   STATE
-   ========================================================= */
-let cur = location.hash === '#music' ? MUSIC_CH : 2, chStart = performance.now(), staticUntil = 0, powered = false, powerAt = -1e9;
-function renderPicture(now) {
-  const t = Math.max(0, (now - chStart) / 1000), k = kindOf(cur), isSnow = now < staticUntil || k === 'snow';
-  if (isSnow) snow(now / 1000);
-  else if (k === 'montage') drawMontage(t);
-  else if (k === 'bars') bars();
-  else if (k === 'music') drawMusic(t);
-  else drawWork(WORKS.find(w => w.ch === cur), t);
-  composePicture(isSnow);
-}
-
-/* =========================================================
-   3D SET
-   ========================================================= */
-if (!window.THREE || !THREE.RoundedBoxGeometry) {
-  document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><p>The 3D set could not load in this browser.<br><a href="films/">Watch the films here</a></p></div>');
-  return;
-}
-THREE.ColorManagement.legacyMode = false;
+if (!window.THREE || !THREE.RoundedBoxGeometry) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><p>The studio could not load in this browser.<br><a href="films/">Go to the films</a></p></div>'); return; }
 const canvas = $('gl');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
-catch (e) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><p>This browser can’t show the 3D set (WebGL is off).<br><a href="films/">Watch the films here</a></p></div>'); return; }
-const PHONE = matchMedia('(pointer: coarse)').matches;
-// the browsers inside Instagram, Facebook, TikTok and the like get a small share of the phone, so the set asks even less of them
-const INAPP = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(navigator.userAgent);
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, INAPP ? 1 : PHONE ? 1.25 : 2));
+catch (e) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><p>This browser can’t show the 3D studio.<br><a href="films/">Go to the films</a></p></div>'); return; }
+THREE.ColorManagement.legacyMode = false;
+renderer.setPixelRatio(Math.min(devicePixelRatio, PHONE ? 1.6 : 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = .9;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = PHONE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;   // soft shadows cost a phone many lookups per pixel
-renderer.shadowMap.autoUpdate = false;   // the set doesn't move, so its shadows are drawn once (see loop)
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = PHONE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(26, 1, .05, 40);
+scene.background = new THREE.Color('#050505');
+scene.fog = new THREE.Fog('#050505', 7, 15);
+const camera = new THREE.PerspectiveCamera(32, 1, .05, 40);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), .04).texture;
 
@@ -733,26 +133,36 @@ function canvasTex(w, h, draw, srgb = true) {
   const t = new THREE.CanvasTexture(c); if (srgb) t.encoding = THREE.sRGBEncoding;
   t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.userData.canvas = c; return t;
 }
+const rnd = (a, b) => a + Math.random() * (b - a);
 
-/* --- seamless studio sweep --- */
-const sweepProfile = [];
-for (let i = 0; i <= 10; i++) sweepProfile.push([0, 8 - i * .8]);              // floor z from 8 to 0
-for (let i = 1; i <= 24; i++) { const a = i / 24 * Math.PI / 2; sweepProfile.push([1.1 - 1.1 * Math.cos(a), -Math.sin(a) * 1.1]); } // cove
-for (let i = 1; i <= 10; i++) sweepProfile.push([1.1 + i * .9, -1.1]);          // wall up
-const sweepGeo = new THREE.PlaneGeometry(40, 1, 1, sweepProfile.length - 1);
-{
-  const p = sweepGeo.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const row = Math.round((.5 - p.getY(i)) * (sweepProfile.length - 1)), [y, z] = sweepProfile[row];
-    p.setXYZ(i, p.getX(i), y, z - 1.0);
+/* ---------- the room ---------- */
+const BACK = -2.4, SIDE = 3.6;
+const floorTex = canvasTex(1024, 1024, (x, w, h) => {   // wide old boards
+  const rows = 8;
+  for (let r = 0; r < rows; r++) {
+    const y = r * h / rows, base = 28 + Math.random() * 8;
+    x.fillStyle = `hsl(28,${30 + Math.random() * 8}%,${base}%)`; x.fillRect(0, y, w, h / rows);
+    for (let i = 0; i < 40; i++) { x.strokeStyle = `rgba(${Math.random() < .5 ? '40,22,10' : '150,100,60'},${rnd(.05, .18)})`; x.lineWidth = rnd(.5, 2); x.beginPath();
+      const yy = y + rnd(0, h / rows); x.moveTo(0, yy); for (let X = 0; X <= w; X += 16) x.lineTo(X, yy + Math.sin(X * .01 + i) * 2); x.stroke(); }
+    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, y, w, 2);
+    const cut = rnd(.2, .8) * w; x.fillRect(cut, y, 2, h / rows);
   }
-  sweepGeo.computeVertexNormals();
-}
-const wallMat = new THREE.MeshStandardMaterial({ color: '#a9ab83', roughness: .95, metalness: 0, envMapIntensity: .05, side: THREE.DoubleSide });
-const sweep = new THREE.Mesh(sweepGeo, wallMat); sweep.receiveShadow = true; scene.add(sweep);
-scene.fog = new THREE.Fog('#000', 4, 11);
+  // paint drips and spatters, the studio is used
+  for (let i = 0; i < 26; i++) { x.fillStyle = `hsla(${[8, 45, 200, 330, 140][i % 5]},70%,${rnd(40, 70)}%,${rnd(.25, .6)})`; x.beginPath(); x.arc(rnd(0, w), rnd(0, h), rnd(1, 4), 0, 7); x.fill(); }
+});
+floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(3, 3);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, 9), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .62, metalness: 0, envMapIntensity: .15 }));
+floor.rotation.x = -Math.PI / 2; floor.position.z = BACK + 4.5; floor.receiveShadow = true; scene.add(floor);
+const plaster = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#8a8574'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${Math.random() < .5 ? '255,250,235' : '40,35,25'},${Math.random() * .05})`; x.fillRect(rnd(0, w), rnd(0, h), rnd(1, 4), rnd(1, 4)); } });
+plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping; plaster.repeat.set(3, 1.5);
+const wallMat = new THREE.MeshStandardMaterial({ map: plaster, roughness: .95, metalness: 0, envMapIntensity: .05 });
+const back = new THREE.Mesh(new THREE.PlaneGeometry(SIDE * 2, 4), wallMat); back.position.set(0, 2, BACK); back.receiveShadow = true; scene.add(back);
+for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(9, 4), wallMat); w.rotation.y = -s * Math.PI / 2; w.position.set(s * SIDE, 2, BACK + 4.5); w.receiveShadow = true; scene.add(w); }
+// a skirting board
+const skirt = new THREE.Mesh(new THREE.BoxGeometry(SIDE * 2, .1, .02), new THREE.MeshStandardMaterial({ color: '#2a241c', roughness: .6 })); skirt.position.set(0, .05, BACK + .01); scene.add(skirt);
 
-/* --- materials --- */
+/* ---------- materials, from the TV room ---------- */
 const woodTex = canvasTex(1024, 512, (x, w, h) => {
   const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5a361d'); g.addColorStop(.5, '#6b4224'); g.addColorStop(1, '#4e2e17');
   x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -765,1171 +175,388 @@ const woodTex = canvasTex(1024, 512, (x, w, h) => {
   }
 });
 const woodMat = new THREE.MeshPhysicalMaterial({ map: woodTex, roughness: .42, clearcoat: .7, clearcoatRoughness: .25, envMapIntensity: .55 });
-const brushed = (x, w, h) => {
-  x.fillStyle = '#bdb8aa'; x.fillRect(0, 0, w, h);
-  for (let i = 0; i < 2600; i++) { const y = Math.random() * h; x.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '40,36,30'},${Math.random() * .07})`; x.fillRect(0, y, w, .6 + Math.random()); }
-};
+const rawWood = new THREE.MeshStandardMaterial({ color: '#9a7a52', roughness: .8, envMapIntensity: .2 });
 const bakelite = new THREE.MeshStandardMaterial({ color: '#141210', roughness: .32, metalness: .1, envMapIntensity: .9 });
 const chrome = new THREE.MeshStandardMaterial({ color: '#e8e4da', roughness: .14, metalness: 1, envMapIntensity: 1.3 });
 const brass = new THREE.MeshStandardMaterial({ color: '#c49a52', roughness: .3, metalness: 1, envMapIntensity: 1 });
 const bezelMat = new THREE.MeshStandardMaterial({ color: '#0c0b0a', roughness: .62, metalness: .05, envMapIntensity: .35 });
-
-/* --- the set --- */
-const tv = new THREE.Group(); scene.add(tv);
-const LEG = .22, CW = .92, CH = .62, CD = .5, CY = LEG + CH / 2, FZ = CD / 2;
-const cab = new THREE.Mesh(new THREE.RoundedBoxGeometry(CW, CH, CD, 6, .045), woodMat);
-cab.position.y = CY; cab.castShadow = cab.receiveShadow = true; tv.add(cab);
-
-const SX = -.115, SW = .585, SH = .44;
-const trim = new THREE.Mesh(new THREE.RoundedBoxGeometry(.64, .545, .03, 4, .05), chrome);
-trim.position.set(SX, CY, FZ - .004); tv.add(trim);
-const bezel = new THREE.Mesh(new THREE.RoundedBoxGeometry(.615, .52, .04, 5, .045), bezelMat);
-bezel.position.set(SX, CY, FZ + .002); bezel.receiveShadow = true; tv.add(bezel);
-
-/* tube face: a pillow-curved plane with a CRT shader */
-function tubeGeo(bulge) {
-  const g = new THREE.PlaneGeometry(SW, SH, 48, 36), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i) / (SW / 2), y = p.getY(i) / (SH / 2);
-    p.setZ(i, bulge * (1 - x * x * .9) * (1 - y * y * .9));
-  }
-  g.computeVertexNormals(); return g;
-}
-const picTex = new THREE.CanvasTexture(out); picTex.minFilter = THREE.LinearFilter; picTex.generateMipmaps = false;
-const tubeUniforms = {
-  map: { value: picTex }, sx: { value: 0 }, sy: { value: 0 }, bright: { value: 0 }, sat: { value: 1 },
-  vis: { value: 0 }, glow: { value: 0 }, time: { value: 0 }, size: { value: new THREE.Vector2(SW, SH) }
-};
-const tubeMat = new THREE.ShaderMaterial({
-  uniforms: tubeUniforms, toneMapped: false, extensions: { derivatives: true },
-  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-  fragmentShader: `
-    uniform sampler2D map; uniform float sx, sy, bright, sat, vis, glow, time; uniform vec2 size; varying vec2 vUv;
-    float rbox(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - r; }
-    void main(){
-      vec2 p = (vUv - .5) * size;
-      float d = rbox(p, size * .5, .045);
-      if (d > 0.0) discard;
-      vec2 c = vUv - .5; float r2 = dot(c, c);
-      c *= 1.0 + .06 * r2;                       // barrel
-      vec2 pc = c / vec2(max(sx,.0001), max(sy,.0001));
-      float inside = step(abs(pc.x), .5) * step(abs(pc.y), .5);
-      vec3 col = vec3(0.0);
-      if (inside > 0.0) {
-        vec2 uv = pc + .5;
-        float ca = .0016 + .004 * r2;            // slight convergence error toward edges
-        col.r = texture2D(map, uv + vec2(ca, 0.)).r;
-        col.g = texture2D(map, uv).g;
-        col.b = texture2D(map, uv - vec2(ca, 0.)).b;
-        float L = dot(col, vec3(.299,.587,.114));
-        col = mix(vec3(L), col, sat);
-        float sl = uv.y * 240.0; float amp = .18 * (1.0 - smoothstep(.25, .7, fwidth(sl)));
-        col *= 1.0 - amp + amp * sin(sl * 6.28318);   // scanlines, faded out when too fine to resolve
-        col *= 1.0 - .03 * sin(time * 120.0);              // mains flicker
-        col *= bright * vis;
-      }
-      vec3 tube = vec3(.020, .024, .022) + vec3(.04,.05,.045) * (1.0 - smoothstep(0.,.35, length(c)));
-      col += tube + glow * vec3(.9,1.,.95) * exp(-r2 * 40.0);
-      col *= 1.0 - smoothstep(-.012, 0.0, d) * .8;          // shadowed edge where glass meets bezel
-      col *= 1.0 - r2 * .8;                                // tube vignette
-      gl_FragColor = vec4(col, 1.0);
-    }`
-});
-const tube = new THREE.Mesh(tubeGeo(.022), tubeMat);
-tube.position.set(SX, CY, FZ + .0235); tube.userData.action = 'screen'; tv.add(tube);
-const glassMat = new THREE.MeshPhysicalMaterial({ color: '#0a0a0a', roughness: .06, metalness: 0, transparent: true, opacity: .12, envMapIntensity: 1.4, clearcoat: 1, clearcoatRoughness: .05, depthWrite: false });
-const glass = new THREE.Mesh(tubeGeo(.024), glassMat);
-glass.position.set(SX, CY, FZ + .024); glass.scale.set(.985, .985, 1); tv.add(glass);
-
-/* control plate */
-const PW = .2, PH = .54, PX = CW / 2 - .04 - PW / 2, PTOP = CY + PH / 2;
-const plateTex = canvasTex(400, 1080, () => {});
-const plateMat = new THREE.MeshStandardMaterial({ map: plateTex, roughness: .36, metalness: .85, envMapIntensity: 1 });
-const plate = new THREE.Mesh(new THREE.RoundedBoxGeometry(PW, PH, .01, 3, .012), plateMat);
-plate.position.set(PX, CY, FZ + .001); plate.receiveShadow = true; tv.add(plate);
-const plateFrame = new THREE.Mesh(new THREE.RoundedBoxGeometry(PW + .012, PH + .012, .008, 3, .014), bakelite);
-plateFrame.position.set(PX, CY, FZ - .001); tv.add(plateFrame);
-const PZ = FZ + .006;
-const py = fromTop => PTOP - fromTop;
-const DIAL_Y = py(.17), VOL_Y = py(.31), POW_Y = py(.385);
-function drawPlate() {
-  const c = plateTex.userData.canvas, x = c.getContext('2d'), s = 2000;
-  brushed(x, c.width, c.height);
-  x.fillStyle = '#2a1f15'; x.textAlign = 'center';
-  x.font = 'italic 62px "Instrument Serif", Georgia, serif'; x.fillText('Blackshear', 200, .058 * s);
-  x.font = '500 17px "IBM Plex Mono", monospace'; x.fillText('S O L I D   S T A T E', 200, .078 * s);
-  for (let i = 0; i < CH_N; i++) {
-    const a = i * CH_STEP, cx = 200 + Math.sin(a) * .079 * s, cy = .17 * s - Math.cos(a) * .079 * s;
-    x.fillStyle = i + 2 === cur ? '#b3261e' : '#2f281f';
-    x.font = `500 ${i + 2 === cur ? 26 : 22}px "IBM Plex Mono", monospace`; x.textBaseline = 'middle'; x.fillText(String(i + 2), cx, cy);
-    x.fillRect(200 + Math.sin(a) * .064 * s - 1.5, .17 * s - Math.cos(a) * .064 * s - 1.5, 3, 3);
-  }
-  x.textBaseline = 'alphabetic'; x.fillStyle = '#2a1f15';
-  x.font = '500 17px "IBM Plex Mono", monospace';
-  x.fillText('V O L U M E', 200, .355 * s); x.fillText('C H A N N E L', 200, .27 * s);
-  x.fillStyle = '#1d1813';
-  for (let y = .425; y < .525; y += .011) { x.beginPath(); x.roundRect ? x.roundRect(36, y * s, 328, .0055 * s, 6) : x.rect(36, y * s, 328, .0055 * s); x.fill(); }
-  plateTex.needsUpdate = true;
-}
+const cream = new THREE.MeshStandardMaterial({ color: '#efe6d2', roughness: .5, envMapIntensity: .4 });
+const plinthMat = new THREE.MeshStandardMaterial({ color: '#d9d4c8', roughness: .85, envMapIntensity: .2 });
+const darkPlinth = new THREE.MeshStandardMaterial({ color: '#2b2620', roughness: .7, envMapIntensity: .3 });
+const box = (w, h, d, mat, r = .01, seg = 3) => { const m = new THREE.Mesh(r ? new THREE.RoundedBoxGeometry(w, h, d, seg, r) : new THREE.BoxGeometry(w, h, d), mat); m.castShadow = m.receiveShadow = true; return m; };
 
 function makeKnob(r, depth, ribs) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(r * .96, r, depth, 64), bakelite);
-  body.rotation.x = Math.PI / 2; body.castShadow = true; g.add(body);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r * .96, r, depth, 48), bakelite); body.rotation.x = Math.PI / 2; body.castShadow = true; g.add(body);
   const ribGeo = new THREE.BoxGeometry(r * .07, r * .14, depth * .96);
-  for (let i = 0; i < ribs; i++) {
-    const a = i / ribs * Math.PI * 2, m = new THREE.Mesh(ribGeo, bakelite);
-    m.position.set(Math.cos(a) * r, Math.sin(a) * r, 0); m.rotation.z = a; g.add(m);
+  for (let i = 0; i < ribs; i++) { const a = i / ribs * Math.PI * 2, m = new THREE.Mesh(ribGeo, bakelite); m.position.set(Math.cos(a) * r, Math.sin(a) * r, 0); m.rotation.z = a; g.add(m); }
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * .52, r * .56, depth * 1.12, 32), chrome); cap.rotation.x = Math.PI / 2; g.add(cap);
+  return g;
+}
+
+const pieces = {};   // id -> { group, anchor (world), view: {pos, look}, spot }
+function place(id, g, x, z, ry, anchorY, view) {
+  g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+  g.traverse(o => { o.userData.piece = id; });
+  pieces[id] = { group: g, anchorY, view, def: PIECES.find(p => p.id === id) };
+}
+// a pool of light for each piece; only two cast shadows, the rest are soft
+function pool(x, z, y, color, int, cast) {
+  const s = new THREE.SpotLight(color, int, 0, .42, .75, 1.4);
+  s.position.set(x * .8, 3.7, z + 1.4); s.target.position.set(x, y, z); scene.add(s, s.target);
+  if (cast) { s.castShadow = true; s.shadow.mapSize.set(PHONE ? 1024 : 2048, PHONE ? 1024 : 2048); s.shadow.bias = -.0005; s.shadow.radius = 5; s.shadow.camera.near = 1; s.shadow.camera.far = 9; }
+  return s;
+}
+
+/* ---------- the TV (films): the same walnut set, smaller and switched on ---------- */
+const tvPic = document.createElement('canvas'); tvPic.width = 256; tvPic.height = 192;
+const tvCtx = tvPic.getContext('2d'), tvTex = new THREE.CanvasTexture(tvPic); tvTex.encoding = THREE.sRGBEncoding;
+const TV_SCENES = [
+  (x, t, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ff8a3a'); g.addColorStop(.55, '#ffcf7a'); g.addColorStop(.56, '#2a3550'); g.addColorStop(1, '#0d1222'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#fff2c8'; x.beginPath(); x.arc(w / 2, h * .55, 30 - (t % 8) * 1.5, Math.PI, 0); x.fill();
+    for (let i = 0; i < 9; i++) { x.fillStyle = `rgba(255,200,120,${.3 - i * .03})`; x.fillRect(w / 2 - 40 + Math.sin(t * 2 + i) * 6, h * .6 + i * 8, 80 - i * 6, 2); } },
+  (x, t, w, h) => { x.fillStyle = '#0b1a14'; x.fillRect(0, 0, w, h);   // road at night
+    x.fillStyle = '#1b2a22'; x.beginPath(); x.moveTo(w * .45, h * .4); x.lineTo(w * .55, h * .4); x.lineTo(w, h); x.lineTo(0, h); x.fill();
+    for (let i = 0; i < 6; i++) { const k = ((t * .6 + i / 6) % 1), y = h * .4 + k * k * h * .6; x.fillStyle = '#ffe9a6'; x.fillRect(w / 2 - 1 - k * 3, y, 2 + k * 6, 2 + k * 14); } },
+  (x, t, w, h) => { for (let i = 0; i < 7; i++) { x.fillStyle = ['#c0c0c0', '#c0c000', '#00c0c0', '#00c000', '#c000c0', '#c00000', '#0000c0'][i]; x.fillRect(i * w / 7, 0, w / 7 + 1, h * .7); }
+    x.fillStyle = '#111'; x.fillRect(0, h * .7, w, h * .3); x.fillStyle = '#fff'; x.font = '18px VT323, monospace'; x.textAlign = 'center'; x.fillText('CH 2 · FILMS', w / 2, h * .88); },
+  (x, t, w, h) => { x.fillStyle = '#081320'; x.fillRect(0, 0, w, h);   // waves
+    for (let r = 0; r < 14; r++) { x.strokeStyle = `hsla(${200 + r * 4},70%,${40 + r * 3}%,.8)`; x.lineWidth = 2; x.beginPath();
+      for (let X = 0; X <= w; X += 6) x.lineTo(X, h * .35 + r * 9 + Math.sin(X * .04 + t * 2 + r * .6) * (3 + r * .5)); x.stroke(); } },
+];
+function drawTV(t) {
+  const k = Math.floor(t / 4) % TV_SCENES.length, f = (t % 4);
+  TV_SCENES[k](tvCtx, t, 256, 192);
+  if (f < .25) { const id = tvCtx.getImageData(0, 0, 256, 192), d = id.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; } tvCtx.putImageData(id, 0, 0); }
+  tvCtx.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < 192; y += 3) tvCtx.fillRect(0, y, 256, 1);
+  tvTex.needsUpdate = true;
+}
+{
+  const tv = new THREE.Group();
+  const LEG = .22, CW = .92, CH = .62, CD = .5, CY = LEG + CH / 2, FZ = CD / 2, SX = -.115, SW = .585, SH = .44;
+  const cab = box(CW, CH, CD, woodMat, .045, 6); cab.position.y = CY; tv.add(cab);
+  const trim = new THREE.Mesh(new THREE.RoundedBoxGeometry(.64, .545, .03, 4, .05), chrome); trim.position.set(SX, CY, FZ - .004); tv.add(trim);
+  const bezel = new THREE.Mesh(new THREE.RoundedBoxGeometry(.615, .52, .04, 5, .045), bezelMat); bezel.position.set(SX, CY, FZ + .002); tv.add(bezel);
+  const g = new THREE.PlaneGeometry(SW, SH, 24, 18), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) / (SW / 2), y = p.getY(i) / (SH / 2); p.setZ(i, .022 * (1 - x * x * .9) * (1 - y * y * .9)); }
+  g.computeVertexNormals();
+  const tube = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tvTex, toneMapped: false })); tube.position.set(SX, CY, FZ + .021); tv.add(tube);
+  const glass = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: '#0a0a0a', roughness: .06, transparent: true, opacity: .1, clearcoat: 1, envMapIntensity: 1.4, depthWrite: false }));
+  glass.position.set(SX, CY, FZ + .025); tv.add(glass);
+  const PW = .2, PH = .54, PX = CW / 2 - .04 - PW / 2;
+  const plate = box(PW, PH, .01, new THREE.MeshStandardMaterial({ color: '#bdb8aa', roughness: .36, metalness: .85 }), .012); plate.position.set(PX, CY, FZ + .001); tv.add(plate);
+  const k1 = makeKnob(.05, .038, 30); k1.position.set(PX, CY + .1, FZ + .025); tv.add(k1);
+  const k2 = makeKnob(.031, .03, 22); k2.position.set(PX, CY - .04, FZ + .02); tv.add(k2);
+  const legGeo = new THREE.CylinderGeometry(.017, .010, LEG + .02, 16);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const l = new THREE.Mesh(legGeo, woodMat); l.castShadow = true;
+    l.position.set(sx * (CW / 2 - .08), LEG / 2, sz * (CD / 2 - .08)); l.rotation.z = sx * .13; l.rotation.x = -sz * .1; tv.add(l);
   }
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * .52, r * .56, depth * 1.12, 48), chrome);
-  cap.rotation.x = Math.PI / 2; g.add(cap);
-  const ptr = new THREE.Mesh(new THREE.BoxGeometry(r * .1, r * .38, .003), new THREE.MeshStandardMaterial({ color: '#f1ece0', roughness: .4 }));
-  ptr.position.set(0, r * .72, depth / 2 + .0015); g.add(ptr);
-  g.position.z = PZ + depth / 2; return g;
-}
-const dialKnob = makeKnob(.05, .038, 30); dialKnob.position.set(PX, DIAL_Y, dialKnob.position.z); dialKnob.userData.action = 'dial'; tv.add(dialKnob);
-const volKnob3 = makeKnob(.031, .03, 22); volKnob3.position.set(PX, VOL_Y, volKnob3.position.z); volKnob3.userData.action = 'vol'; tv.add(volKnob3);
-const powBtn = new THREE.Group(); powBtn.userData.action = 'power';
-const pb = new THREE.Mesh(new THREE.RoundedBoxGeometry(.07, .022, .016, 3, .007), bakelite); pb.castShadow = true; powBtn.add(pb);
-const ledMat = new THREE.MeshStandardMaterial({ color: '#3a120a', emissive: '#ff4a1e', emissiveIntensity: 0, roughness: .3 });
-const led = new THREE.Mesh(new THREE.SphereGeometry(.0045, 16, 12), ledMat); led.position.set(-.024, 0, .009); powBtn.add(led);
-powBtn.position.set(PX, POW_Y, PZ + .008); tv.add(powBtn);
-
-/* legs + antenna */
-const legGeo = new THREE.CylinderGeometry(.017, .010, LEG + .02, 24);
-for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-  const l = new THREE.Mesh(legGeo, woodMat); l.castShadow = true;
-  l.position.set(sx * (CW / 2 - .08), LEG / 2, sz * (CD / 2 - .08)); l.rotation.z = sx * .13; l.rotation.x = -sz * .1; tv.add(l);
-  const f = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, .02, 16), brass);
-  f.position.set(sx * (CW / 2 - .08) + sx * .014, .01, sz * (CD / 2 - .08) + sz * .011); tv.add(f);
-}
-const ant = new THREE.Group(); ant.position.set(.06, LEG + CH, -.04); tv.add(ant);
-const dome = new THREE.Mesh(new THREE.SphereGeometry(.065, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), bakelite); dome.castShadow = true; ant.add(dome);
-for (const [rz, rx, len] of [[.6, -.12, .46], [-.46, .1, .4]]) {
-  const arm = new THREE.Group(); arm.position.y = .05; arm.rotation.set(rx, 0, rz);
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.0028, .004, len, 12), chrome); rod.position.y = len / 2; rod.castShadow = true; arm.add(rod);
-  const tip = new THREE.Mesh(new THREE.SphereGeometry(.008, 16, 12), chrome); tip.position.y = len; arm.add(tip);
-  ant.add(arm);
+  const ant = new THREE.Group(); ant.position.set(.06, LEG + CH, -.04); tv.add(ant);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(.065, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), bakelite); dome.castShadow = true; ant.add(dome);
+  for (const [rz, rx, len] of [[.6, -.12, .46], [-.46, .1, .4]]) {
+    const arm = new THREE.Group(); arm.position.y = .05; arm.rotation.set(rx, 0, rz);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.0028, .004, len, 8), chrome); rod.position.y = len / 2; rod.castShadow = true; arm.add(rod);
+    ant.add(arm);
+  }
+  const glow = new THREE.PointLight('#9fc0ff', .5, 2.2, 2); glow.position.set(SX, CY, FZ + .4); tv.add(glow);
+  tv.userData.glow = glow;
+  place('films', tv, -2.05, -.95, .5, 1.05, { d: 1.7, y: .55 });
 }
 
-/* --- light --- */
-const hemi = new THREE.HemisphereLight('#c9d2ff', '#2a2015', .08); scene.add(hemi);
-const key = new THREE.SpotLight('#ffd9b0', 1.7, 0, .36, .9, 1);
-key.position.set(-1.7, 2.7, 2.3); key.target.position.set(0, .45, 0);
-key.castShadow = true; key.shadow.mapSize.set(PHONE ? 1024 : 2048, PHONE ? 1024 : 2048); key.shadow.bias = -.0004; key.shadow.radius = 6; key.shadow.camera.near = 1; key.shadow.camera.far = 8;
-scene.add(key, key.target);
-const wash = new THREE.SpotLight('#ffe6c4', .55, 0, .42, 1, 1);
-wash.position.set(.6, 2.2, 2.6); wash.target.position.set(.2, .9, -2.0); scene.add(wash, wash.target);
-const rim = new THREE.DirectionalLight('#9fb4ff', .55); rim.position.set(2.2, 1.6, -1.6); scene.add(rim);
-const screenLight = new THREE.PointLight('#bcd', 0, 2.6, 2); screenLight.position.set(SX, CY, FZ + .45); scene.add(screenLight);
-const LIGHTS = [[hemi, .08], [key, 1.7], [wash, .55], [rim, .55]];
+/* ---------- the radio (music) on a low cabinet ---------- */
+const dialTex = canvasTex(512, 128, (x, w, h) => {
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffcf7a'); g.addColorStop(1, '#f2a046'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#3a2410'; x.font = '500 22px "IBM Plex Mono", monospace'; x.textAlign = 'center';
+  [88, 92, 96, 100, 104, 108].forEach((n, i) => x.fillText(n, 40 + i * 86, 78));
+  for (let i = 0; i <= 60; i++) x.fillRect(30 + i * 7.5, 92, 1.5, i % 5 ? 10 : 18);
+  x.font = 'italic 20px "Instrument Serif", serif'; x.fillText('Blackshear · FM', w / 2, 34);
+});
+const grilleTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#5a4a36'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < w; i += 4) { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(i, 0, 2, h); x.fillRect(0, i, w, 2); } });
+{
+  const g = new THREE.Group();
+  const cab = box(.9, .5, .45, woodMat, .02); cab.position.y = .25; g.add(cab);
+  for (const sx of [-1, 1]) { const door = box(.42, .4, .01, woodMat, .005); door.position.set(sx * .215, .25, .228); g.add(door);
+    const pull = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .03, 12), brass); pull.rotation.x = Math.PI / 2; pull.position.set(sx * .03, .3, .24); g.add(pull); }
+  const R = new THREE.Group(); R.position.set(0, .5, 0); g.add(R);
+  const body = box(.66, .34, .26, woodMat, .04, 5); body.position.y = .17; R.add(body);
+  const grille = new THREE.Mesh(new THREE.PlaneGeometry(.34, .24), new THREE.MeshStandardMaterial({ map: grilleTex, roughness: 1 })); grille.position.set(-.13, .17, .131); R.add(grille);
+  const dialMat = new THREE.MeshStandardMaterial({ map: dialTex, emissive: '#ffae4a', emissiveMap: dialTex, emissiveIntensity: .7, roughness: .3 });
+  const dial = new THREE.Mesh(new THREE.PlaneGeometry(.24, .07), dialMat); dial.position.set(.17, .23, .131); R.add(dial);
+  const needle = new THREE.Mesh(new THREE.BoxGeometry(.003, .06, .002), new THREE.MeshBasicMaterial({ color: '#b3261e' })); needle.position.set(.17, .23, .134); R.add(needle);
+  for (const [x, r] of [[.1, .03], [.24, .03]]) { const k = makeKnob(r, .025, 18); k.position.set(x, .1, .14); R.add(k); }
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.003, .004, .5, 8), chrome); ant.position.set(.27, .52, -.06); ant.rotation.z = -.5; ant.castShadow = true; R.add(ant);
+  g.userData.needle = needle; g.userData.dial = dialMat;
+  place('music', g, 2.05, -.95, -.5, 1.05, { d: 1.6, y: .62 });
+}
 
-/* --- camera framing --- */
-let dist = 3, lookY = .52, zoomDist = .6, zoomShift = 0;
-let zoomFrom = 0, zoomTo = 0, zoomAt = 0;
-function zoomProgress(now) {
-  const p = Math.min(1, (now - zoomAt) / (reduce ? 1 : 1500));
-  const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-  return zoomFrom + (zoomTo - zoomFrom) * e;
+/* ---------- the Kaleidobox on its plinth, the centre of the room ---------- */
+const kbFace = document.createElement('canvas'); kbFace.width = kbFace.height = PHONE ? 256 : 384;
+const kbCtx = kbFace.getContext('2d'), kbTex = new THREE.CanvasTexture(kbFace); kbTex.encoding = THREE.sRGBEncoding;
+const kbPanelTex = canvasTex(1024, 512, (x, w, h) => {   // the top deck, drawn after the real panel's colors
+  x.fillStyle = '#efe6d2'; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#2b241c'; x.font = 'italic 700 64px "Instrument Serif", Georgia, serif'; x.fillText('Kaleidobox', 40, 86);
+  x.font = '500 18px "IBM Plex Mono", monospace'; x.globalAlpha = .6; x.fillText('MODEL KB-1 · GROOVE STATION', 44, 116); x.globalAlpha = 1;
+  const cols = ['#d9553b', '#e0913a', '#d8b23a', '#4fb39a', '#8a6fd1', '#5d8fd6', '#a39a8a', '#c0659b', '#6fae5b', '#7d7466', '#3f8fb0'];
+  cols.forEach((c, i) => { x.fillStyle = '#1d1914'; x.fillRect(40, 150 + i * 30, 230, 24); x.fillStyle = c; x.fillRect(40, 150 + i * 30, 6, 24); x.fillStyle = '#7dff8a'; if (i % 3 === 0) { x.beginPath(); x.arc(256, 162 + i * 30, 5, 0, 7); x.fill(); } });
+  x.fillStyle = '#17130e'; x.fillRect(560, 40, 200, 70); x.fillStyle = '#ffb547'; x.font = '56px VT323, monospace'; x.fillText('96.0', 600, 96);
+  for (let i = 0; i < 8; i++) { const cx = 600 + (i % 4) * 100, cy = 220 + Math.floor(i / 4) * 120;
+    const g = x.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 38); g.addColorStop(0, '#f4ecda'); g.addColorStop(1, '#8a7d64'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 36, 0, 7); x.fill();
+    x.fillStyle = '#2b241c'; x.save(); x.translate(cx, cy); x.rotate(rnd(-2, 2)); x.fillRect(-2, -32, 4, 18); x.restore(); }
+  x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(0, h - 6, w, 6);
+});
+{
+  const g = new THREE.Group();
+  const pl = box(.9, .82, .62, darkPlinth, .01); pl.position.y = .41; g.add(pl);
+  const unit = new THREE.Group(); unit.position.set(0, .86, .02); unit.rotation.x = .42; unit.scale.setScalar(1.12); g.add(unit);
+  const cheekGeo = [.05, .2, .5];
+  for (const sx of [-1, 1]) { const c = box(...cheekGeo, woodMat, .015); c.position.set(sx * .4, .1, 0); unit.add(c); }
+  const body = box(.75, .17, .48, cream, .02); body.position.y = .085; unit.add(body);
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(.74, .37), new THREE.MeshStandardMaterial({ map: kbPanelTex, roughness: .55 }));
+  top.rotation.x = -Math.PI / 2; top.position.set(0, .171, .05); unit.add(top);
+  // the window: the mandala, turning
+  const win = new THREE.Mesh(new THREE.CircleGeometry(.075, 48), new THREE.MeshBasicMaterial({ map: kbTex, toneMapped: false }));
+  win.rotation.x = -Math.PI / 2; win.position.set(.1, .173, -.035); unit.add(win);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.078, .006, 12, 48), brass); ring.rotation.x = -Math.PI / 2; ring.position.copy(win.position); unit.add(ring);
+  // and the same mandala, big, hanging in the air above it like a lantern
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(.36, 64), new THREE.MeshBasicMaterial({ map: kbTex, toneMapped: false, transparent: true, opacity: .95 }));
+  disc.position.set(0, 1.62, -.05); g.add(disc);
+  const halo = new THREE.Mesh(new THREE.RingGeometry(.36, .5, 64), new THREE.MeshBasicMaterial({ color: '#c58bff', transparent: true, opacity: .12, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.position.copy(disc.position); g.add(halo);
+  const glow = new THREE.PointLight('#b48cff', .9, 3, 2); glow.position.set(0, 1.4, .5); g.add(glow);
+  // a round rug under the plinth
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.05, 64), new THREE.MeshStandardMaterial({ map: canvasTex(512, 512, (x, w) => {
+    x.fillStyle = '#3b1f2e'; x.fillRect(0, 0, w, w); x.translate(w / 2, w / 2);
+    for (let r = 240; r > 20; r -= 22) { x.strokeStyle = `hsl(${(r * 3) % 360},45%,${30 + (r % 44)}%)`; x.lineWidth = 8; x.setLineDash([r / 8, r / 14]); x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); }
+  }), roughness: 1 }));
+  rug.rotation.x = -Math.PI / 2; rug.position.y = .004; rug.receiveShadow = true; g.add(rug);
+  g.userData.disc = disc; g.userData.halo = halo; g.userData.glow = glow;
+  place('kbox', g, 0, -.55, 0, 2.05, { d: 1.45, y: .95, tilt: .55 });
 }
-function setZoom(on) {
-  const now = performance.now(); if (on) steppedIn = true;
-  zoomFrom = zoomProgress(now); zoomTo = on ? 1 : 0; zoomAt = now;
-  document.body.classList.toggle('zoomed', on);
-  $('deck').setAttribute('aria-hidden', !on);
-  if (on && !soundOn) setSound(true);  // stepping in to watch turns the sound up
+
+/* ---------- the easel (painting & drawing) ---------- */
+const paintTex = canvasTex(512, 640, (x, w, h) => {
+  x.fillStyle = '#efe7d6'; x.fillRect(0, 0, w, h);
+  const strokes = [['#1f3b63', .55], ['#d24a2c', .35], ['#f0b73a', .3], ['#2f6e5a', .3], ['#141414', .25], ['#e98ab7', .2]];
+  for (let n = 0; n < 60; n++) {
+    const [c, a] = strokes[n % strokes.length]; x.strokeStyle = c; x.globalAlpha = a * rnd(.6, 1.4); x.lineCap = 'round'; x.lineWidth = rnd(8, 46);
+    x.beginPath(); const x0 = rnd(0, w), y0 = rnd(0, h); x.moveTo(x0, y0); x.bezierCurveTo(x0 + rnd(-200, 200), y0 + rnd(-150, 150), x0 + rnd(-200, 200), y0 + rnd(-150, 150), x0 + rnd(-260, 260), y0 + rnd(-200, 200)); x.stroke();
+  }
+  x.globalAlpha = .9; x.strokeStyle = '#111'; x.lineWidth = 3; x.beginPath();   // a drawn line over the paint
+  for (let i = 0; i < 40; i++) x.lineTo(w * .2 + Math.sin(i * .5) * 120 + i * 5, h * .15 + i * 12); x.stroke();
+});
+{
+  const g = new THREE.Group();
+  const legMat = rawWood, L = 1.75;
+  const leg = (x, z, rx, rz) => { const m = box(.035, L, .03, legMat, 0); m.position.set(x, L / 2 - .02, z); m.rotation.set(rx, 0, rz); g.add(m); };
+  leg(-.3, .02, -.08, -.14); leg(.3, .02, -.08, .14); leg(0, -.4, .25, 0);
+  const shelf = box(.72, .035, .07, legMat, 0); shelf.position.set(0, .62, .1); g.add(shelf);
+  const cv = box(.62, .78, .03, new THREE.MeshStandardMaterial({ color: '#efe7d6', roughness: .9 }), .004); cv.position.set(0, 1.04, .1); cv.rotation.x = -.08; g.add(cv);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(.6, .76), new THREE.MeshStandardMaterial({ map: paintTex, roughness: .7 })); face.position.set(0, 1.04, .117); face.rotation.x = -.08; g.add(face);
+  const clamp = box(.12, .04, .06, legMat, 0); clamp.position.set(0, 1.45, .1); g.add(clamp);
+  // a coffee can of brushes on the floor
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .14, 24), chrome); can.position.set(.42, .07, .3); can.castShadow = true; g.add(can);
+  for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .3, 6), new THREE.MeshStandardMaterial({ color: ['#c43', '#da3', '#36a', '#eee', '#2a6'][i] })); b.position.set(.42 + rnd(-.02, .02), .25, .3 + rnd(-.02, .02)); b.rotation.set(rnd(-.25, .25), 0, rnd(-.25, .25)); g.add(b); }
+  place('paint', g, 3.0, -1.75, -.75, 1.62, { d: 1.7, y: 1.0 });
 }
-const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+
+/* ---------- the door to the lab, light spilling out ---------- */
+const doorTex = canvasTex(256, 512, (x, w, h) => {
+  const g = x.createLinearGradient(0, h, 0, 0); g.addColorStop(0, '#ffd99a'); g.addColorStop(.5, '#ffb15e'); g.addColorStop(1, '#ff7aa8'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.globalAlpha = .25; x.strokeStyle = '#fff'; x.lineWidth = 2;   // the lab's star lattice, faint, deep in the light
+  for (let y = 40; y < h; y += 80) for (let X = 40; X < w; X += 80) { x.beginPath(); for (let k = 0; k < 17; k++) { const a = k * Math.PI / 8, r = k % 2 ? 14 : 26; x.lineTo(X + Math.cos(a) * r, y + Math.sin(a) * r); } x.stroke(); }
+});
+{
+  const g = new THREE.Group();
+  const DW = .95, DH = 2.05;
+  const light = new THREE.Mesh(new THREE.PlaneGeometry(DW, DH), new THREE.MeshBasicMaterial({ map: doorTex, toneMapped: false })); light.position.set(0, DH / 2, .005); g.add(light);
+  const frameMat = new THREE.MeshStandardMaterial({ color: '#2a241c', roughness: .5 });
+  for (const sx of [-1, 1]) { const j = box(.07, DH + .05, .12, frameMat, 0); j.position.set(sx * (DW / 2 + .035), DH / 2, .04); g.add(j); }
+  const head = box(DW + .14, .07, .12, frameMat, 0); head.position.set(0, DH + .035, .04); g.add(head);
+  // the door itself, swung open into the room
+  const leaf = new THREE.Group(); leaf.position.set(-DW / 2, 0, .06); leaf.rotation.y = -1.15; g.add(leaf);
+  const slab = box(DW - .02, DH - .02, .045, woodMat, .006); slab.position.set((DW - .02) / 2, DH / 2, 0); leaf.add(slab);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(.025, 16, 12), brass); knob.position.set(DW - .1, 1.0, .04); leaf.add(knob);
+  // the spill on the floor
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.2), new THREE.MeshBasicMaterial({ map: canvasTex(128, 256, (x, w, h) => {
+    const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,190,110,.55)'); gr.addColorStop(1, 'rgba(255,150,120,0)'); x.fillStyle = gr;
+    x.beginPath(); x.moveTo(w * .12, 0); x.lineTo(w * .88, 0); x.lineTo(w, h); x.lineTo(0, h); x.fill(); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  spill.rotation.x = -Math.PI / 2; spill.position.set(0, .006, 1.1); g.add(spill);
+  const lamp = new THREE.PointLight('#ffb878', .8, 3.2, 2); lamp.position.set(0, 1.2, .5); g.add(lamp);
+  g.userData.lamp = lamp;
+  place('lab', g, -1.0, BACK, 0, 2.35, { d: 2.2, y: 1.05 });
+}
+
+/* ---------- an empty plinth, kept clear ---------- */
+{
+  const g = new THREE.Group();
+  const pl = box(.5, 1.0, .5, plinthMat, .006); pl.position.y = .5; g.add(pl);
+  const card = new THREE.Mesh(new THREE.PlaneGeometry(.16, .07), new THREE.MeshStandardMaterial({ map: canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = '#f5f1e8'; x.fillRect(0, 0, w, h); x.fillStyle = '#2b241c'; x.font = 'italic 34px "Instrument Serif", serif'; x.fillText('Untitled', 18, 48);
+    x.font = '16px "IBM Plex Mono", monospace'; x.globalAlpha = .6; x.fillText('2027 · in progress', 18, 84); }), roughness: .8 }));
+  card.position.set(0, .82, .252); g.add(card);
+  place('next', g, -3.0, -1.75, .7, 1.35, { d: 1.8, y: .9 });
+}
+
+/* ---------- light ---------- */
+scene.add(new THREE.HemisphereLight('#c9d2ff', '#2a2015', .12));
+const POOLS = {
+  films: pool(-2.05, -.95, .5, '#ffd9b0', 1.3, true),
+  kbox:  pool(0, -.55, 1.0, '#ffe6c4', 1.5, true),
+  music: pool(2.05, -.95, .6, '#ffd9b0', 1.1, false),
+  paint: pool(3.0, -1.75, 1.0, '#fff1dc', 1.0, false),
+  next:  pool(-3.0, -1.75, .9, '#e6ecff', .9, false),
+};
+const rim = new THREE.DirectionalLight('#9fb4ff', .25); rim.position.set(2.2, 2.6, -1.6); scene.add(rim);
+
+/* ---------- labels and the list ---------- */
+const tags = {};
+for (const p of PIECES) {
+  const el = document.createElement('div'); el.className = 'tag'; el.innerHTML = `<b>${p.name}</b><span>${p.sub}</span>`; document.body.appendChild(el); tags[p.id] = el;
+  const b = document.createElement('button'); b.textContent = p.name; b.dataset.id = p.id;
+  b.addEventListener('click', () => enter(p.id)); b.addEventListener('mouseenter', () => setHover(p.id)); b.addEventListener('mouseleave', () => setHover(null));
+  b.addEventListener('focus', () => setHover(p.id)); b.addEventListener('blur', () => setHover(null));
+  $('index').appendChild(b);
+}
+
+/* ---------- camera ---------- */
+const LOOK = new THREE.Vector3(0, .75, -1.0);
+let dist = 6, home = { pos: new THREE.Vector3(), look: LOOK.clone() }, portrait = false, panX = 0, panTarget = 0;
+const cam = { pos: new THREE.Vector3(0, 2.2, 10), look: LOOK.clone() };
+let fly = null, focus = null;   // fly: { from, to, at, dur, done }
+function homeView() {
+  const tv2 = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const span = portrait ? 2.3 : 6.6;
+  dist = Math.min(13, Math.max(3.2 / tv2 / 2, span / 2 / (tv2 * camera.aspect)));
+  home.look.set(panX, LOOK.y, LOOK.z);
+  home.pos.set(panX * 1.05, 1.25 + dist * .1, LOOK.z + dist);
+}
 function resize() {
   const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h;
-  const tv2 = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const needH = 1.2 / .66, needW = 1.08 / .92;        // leave room for the titles top and bottom
-  dist = Math.max(needH / 2 / tv2, needW / 2 / (tv2 * camera.aspect));
-  lookY = .40;
-  const bar = $('deck').offsetHeight || 0, avail = Math.max(.4, (h - bar) / h);
-  zoomDist = Math.max(SH / 2 / tv2 / avail, SW / 2 / (tv2 * camera.aspect)) * 1.07;
-  zoomShift = (bar / h) * zoomDist * tv2;
-  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h; portrait = w / h < .85;
+  camera.updateProjectionMatrix(); homeView();
+  if (!fly && !focus) { cam.pos.copy(home.pos); cam.look.copy(home.look); }
 }
 addEventListener('resize', resize); resize();
-
-/* --- screen glow color sampling --- */
-const tiny = document.createElement('canvas'); tiny.width = 4; tiny.height = 3;
-const tctx = tiny.getContext('2d', { willReadFrequently: true });
-const avg = new THREE.Color('#9ab'); let avgLuma = .3, frameN = 0;
-function sampleScreen() {
-  tctx.drawImage(out, 0, 0, 4, 3);
-  const d = tctx.getImageData(0, 0, 4, 3).data; let r = 0, g = 0, b = 0;
-  for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-  r /= 12 * 255; g /= 12 * 255; b /= 12 * 255;
-  avgLuma = .3 * r + .59 * g + .11 * b;
-  const m = Math.max(r, g, b, .05); avg.setRGB(r / m, g / m, b / m);
+// arrive: drift in from the doorway end of the room
+cam.pos.set(home.pos.x, home.pos.y + .6, home.pos.z + 3.5);
+const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+function flyTo(pos, look, dur, done) { fly = { fp: cam.pos.clone(), fl: cam.look.clone(), tp: pos.clone(), tl: look.clone(), at: performance.now(), dur: reduce ? 1 : dur, done }; }
+flyTo(home.pos, home.look, 2600);
+function viewOf(id) {
+  const P = pieces[id], g = P.group, v = P.view;
+  const look = new THREE.Vector3(0, v.y, 0).applyMatrix4(g.matrixWorld);
+  const dir = new THREE.Vector3(0, v.tilt || .25, 1).normalize().applyQuaternion(g.quaternion);
+  return { pos: look.clone().addScaledVector(dir, v.d), look };
 }
 
-/* --- power animation --- */
-function powerState(now) {
-  const t = (now - powerAt) / 1000;
-  if (powered) {
-    const p = Math.min(1, t / (reduce ? .3 : 1.15));
-    if (p < .32) { const k = p / .32; return { sx: .03 + .97 * k, sy: .008, b: 7 - k, sat: 0, vis: 1, glow: 0 }; }
-    if (p < .62) { const k = (p - .32) / .3; return { sx: 1, sy: .008 + k * 1.04, b: 6 - k * 3.8, sat: k * .6, vis: 1, glow: 0 }; }
-    const k = (p - .62) / .38; return { sx: 1, sy: 1.05 - .05 * k, b: 2.2 - 1.2 * k, sat: .6 + .4 * k, vis: 1, glow: 0 };
-  }
-  const p = t / .5;
-  if (p < .45) { const k = p / .45; return { sx: 1, sy: 1 - .992 * k, b: 1 + 4 * k, sat: 1 - k, vis: 1, glow: 0 }; }
-  if (p < .85) { const k = (p - .45) / .4; return { sx: 1 - .98 * k, sy: .008, b: 5 + 3 * k, sat: 0, vis: 1, glow: 0 }; }
-  const k = Math.min(1, (p - .85) / .15);
-  return { sx: .02, sy: .006, b: 8, sat: 0, vis: 1 - k, glow: Math.max(0, .5 * Math.exp(-(t - .43) * 1.6)) };
-}
-
-/* --- interaction --- */
-let dialAngle = 0, dialShown = 0, volAngle = 2.2, volShown = 2.2;
+/* ---------- picking ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-const pickables = [dialKnob, volKnob3, powBtn, tube];
+const pickables = () => Object.values(pieces).map(p => p.group);
 function pick(e) {
   const r = canvas.getBoundingClientRect();
   ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObjects(pickables, true)[0];
-  let o = hit && hit.object; while (o && !o.userData.action) o = o.parent;
-  return o ? o.userData.action : null;
+  const hit = ray.intersectObjects(pickables(), true)[0];
+  return hit ? hit.object.userData.piece : null;
 }
-function dialScreenAngle(e) {
-  const v = dialKnob.getWorldPosition(new THREE.Vector3()).project(camera), r = canvas.getBoundingClientRect();
-  const cx = r.left + (v.x + 1) / 2 * r.width, cy = r.top + (1 - v.y) / 2 * r.height;
-  return (Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI + 360) % 360;
+let hover = null;
+function setHover(id) {
+  hover = id;
+  for (const k in tags) tags[k].classList.toggle('on', k === id);
+  document.querySelectorAll('#index button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  canvas.classList.toggle('over', !!id);
 }
-let drag = null, wheelAt = 0, pressAt = 0;
+const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+let down = null;
 canvas.addEventListener('pointermove', e => {
-  if (!PHONE) { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; }
-  if (drag) {
-    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
-    drag.moved = true;
-    if (drag.pan) { const k = v => Math.max(-1, Math.min(1, v));
-      if (vOver.x > 1) pan.x = k(drag.px + (e.clientX - drag.x) / (vOver.x / 2));
-      if (vOver.y > 1) pan.y = k(drag.py + (e.clientY - drag.y) / (vOver.y / 2));
-      return; }
-    setChannel(Math.round(dialScreenAngle(e) / (360 / CH_N)) % CH_N + 2); return;
-  }
-  const a = pick(e); canvas.style.cursor = a === 'screen' && zoomTo < 1 ? 'zoom-in' : a ? 'pointer' : 'default';
+  ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1;
+  if (down && portrait) { panTarget = Math.max(-2.4, Math.min(2.4, down.pan - (e.clientX - down.x) / innerWidth * 4)); if (Math.abs(e.clientX - down.x) > 8) down.moved = true; }
+  if (!focus && e.pointerType === 'mouse') setHover(pick(e));
 });
-canvas.addEventListener('pointerdown', e => {
-  if (document.body.classList.contains('filmfull')) { if (!soundOn) setSound(true); return; }
-  const a = pick(e);
-  if (a === 'dial') { drag = { x: e.clientX, y: e.clientY, moved: false }; canvas.setPointerCapture(e.pointerId); }
-  else if (a === 'vol') setSound(!soundOn);
-  else if (a === 'power') { pressAt = performance.now(); pb.position.z = -.004; setTimeout(() => pb.position.z = 0, 140); setPower(!powered); }
-  else if (a === 'screen') {
-    if (zoomTo < 1) setZoom(true);
-    else if (vId && (vOver.x > 1 || vOver.y > 1)) { drag = { pan: true, x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, moved: false }; canvas.setPointerCapture(e.pointerId); }
-    else if (powered) setChannel(cur + 1);
-  }
+canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, pan: panTarget, moved: false }; });
+canvas.addEventListener('pointerup', e => {
+  const moved = down && down.moved; down = null;
+  if (moved || focus) return;
+  const id = pick(e); if (id) enter(id);
 });
-canvas.addEventListener('pointerup', () => { if (drag && !drag.moved && powered) setChannel(cur + 1); drag = null; });
-canvas.addEventListener('pointercancel', () => { drag = null; });
-canvas.addEventListener('wheel', e => {
-  if (pick(e) !== 'dial') return;
-  e.preventDefault(); const n = performance.now(); if (n - wheelAt < 140) return; wheelAt = n;
-  setChannel(cur + (e.deltaY > 0 ? 1 : -1));
-}, { passive: false });
+canvas.addEventListener('pointerleave', () => { down = null; if (!focus) setHover(null); });
 
-/* --- OSD drawn onto the picture --- */
-let osd = { text: '', sub: '', until: 0 }, vosd = { text: '', until: 0 };
-function drawOSD(now) {
-  if (!powered) return;
-  octx.textBaseline = 'alphabetic';
-  if (now < osd.until) {
-    octx.textAlign = 'right'; octx.font = '64px "VT323", monospace';
-    octx.shadowColor = 'rgba(140,255,120,.9)'; octx.shadowBlur = 12; octx.fillStyle = '#a6ff92';
-    octx.fillText(osd.text, W - 62, 92);
-    if (osd.sub) { octx.font = '28px "VT323", monospace'; octx.fillText(osd.sub, W - 62, 120); }
-  }
-  if (now < vosd.until) {
-    octx.textAlign = 'center'; octx.font = '34px "VT323", monospace';
-    octx.shadowColor = 'rgba(140,255,120,.9)'; octx.shadowBlur = 12; octx.fillStyle = '#a6ff92';
-    octx.fillText(vosd.text, W / 2, H - 56);
-  }
-  octx.shadowBlur = 0;
-}
-const showCh = () => { osd = { text: String(cur).padStart(2, '0'), sub: cur === 2 ? 'TRIP' : '', until: performance.now() + 2600 }; };
-
-/* --- caption + channel --- */
-function caption() {
-  document.querySelectorAll('.sections a[data-ch]').forEach(a => a.setAttribute('aria-current', a.dataset.ch === 'music' ? cur === MUSIC_CH : cur !== MUSIC_CH));
-  const k = kindOf(cur), w = WORKS.find(w => w.ch === cur);
-  $('lNum').textContent = `Channel ${cur}`;
-  if (k === 'montage') { $('lTitle').innerHTML = 'Selected <em>Work</em>'; $('lMeta').textContent = 'Be here. Now playing.'; }
-  else if (k === 'music') { $('lTitle').innerHTML = '<em>Music</em>'; $('lMeta').textContent = TRACKS.length > 1 ? `${TRACKS[trackIdx].title} · track ${trackIdx + 1} of ${TRACKS.length}` : TRACKS[trackIdx].title; }
-  else if (k === 'work') { $('lTitle').innerHTML = `<em>${w.title}</em>`; $('lMeta').textContent = metaOf(w) + (w.vimeo ? ' · via Vimeo' : ''); }
-  else if (k === 'bars') { $('lTitle').textContent = 'Please stand by'; $('lMeta').textContent = 'More films coming soon'; }
-  else { $('lTitle').textContent = 'No signal'; $('lMeta').textContent = 'Nothing on this channel. Keep turning.'; }
-  drawPlate();
-  updateDeck();
-}
-function updateDeck() {
-  const k = kindOf(cur), w = WORKS.find(w => w.ch === cur);
-  const name = k === 'montage' ? 'Selected Work' : k === 'music' ? 'Music' : w ? w.title : k === 'bars' ? 'Please stand by' : 'No signal';
-  const sub = k === 'montage' ? 'Be here. Now playing.' : k === 'music' ? `${soundOn ? '▶' : '❚❚'} ${TRACKS[trackIdx].title}${TRACKS.length > 1 ? ` · ${trackIdx + 1}/${TRACKS.length}` : ''}` : w ? metaOf(w) || 'Details to come' : k === 'bars' ? 'More films coming' : 'Keep turning';
-  $('readout').innerHTML = `CH ${String(cur).padStart(2, '0')} · ${name.toUpperCase()}<small>${sub}</small>`;
-  $('transport').hidden = k !== 'music'; $('trPrev').hidden = $('trNext').hidden = k !== 'music' || TRACKS.length < 2;
-  $('dtPlay').textContent = soundOn ? '❚❚' : '▶';
-  document.querySelectorAll('#presets .key').forEach((b, i) => b.setAttribute('aria-pressed', i + 2 === cur));
-}
-function setChannel(c) {
-  chChanged = true;
-  c = ((c - 2) % CH_N + CH_N) % CH_N + 2;
-  if (c === cur) return;
-  let delta = ((c - cur) % CH_N + CH_N) % CH_N; if (delta > CH_N / 2) delta -= CH_N;   // the short way round
-  dialAngle -= delta * CH_STEP;
-  cur = c; pan.x = pan.y = 0; if (PHONE) setTimeout(buildPool, 600);
-  const now = performance.now(); staticUntil = now + STATIC_MS; chStart = now + STATIC_MS;
-  caption();
-  if (actx) tick3d();
-  tracerKick = now; spawnWave(1);
-  if (powered) { showCh(); if (soundOn) { clickBurst(); startChannelAudio(); } syncVimeo(now); }
-}
-
-/* =========================================================
-   SOUND
-   ========================================================= */
-let analyser = null, actx = null, master, noiseBuf, bus = null, held = [], grooveTimer = null, soundOn = false;
-function ensureAudio() {
-  if (actx) return;
-  actx = new (window.AudioContext || window.webkitAudioContext)();
-  master = actx.createGain(); master.gain.value = 0;
-  const warm = actx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 5200;
-  master.connect(warm); warm.connect(actx.destination);
-  analyser = actx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .8; warm.connect(analyser);
-  noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);
-  const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-}
-const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-function env(g, time, peak, a, dec) { g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(peak, time + a); g.gain.exponentialRampToValueAtTime(.0005, time + a + dec); }
-function noise(time, dur, type, freq, peak, outN, q = .8) {
-  const s = actx.createBufferSource(); s.buffer = noiseBuf;
-  const f = actx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
-  const g = actx.createGain(); env(g, time, peak, .002, dur);
-  s.connect(f); f.connect(g); g.connect(outN); s.start(time, Math.random() * .5); s.stop(time + dur + .05);
-}
-function tone(type, f, time, dur, peak, outN, a = .005) {
-  const o = actx.createOscillator(), g = actx.createGain();
-  o.type = type; o.frequency.value = f; env(g, time, peak, a, dur);
-  o.connect(g); g.connect(outN); o.start(time); o.stop(time + a + dur + .05); return o;
-}
-function clickBurst() { tone('square', 90, actx.currentTime, .03, .08, master); noise(actx.currentTime, .22, 'bandpass', 2400, .16, master, .4); }
-function tick3d() { if (soundOn) tone('triangle', 1800, actx.currentTime, .015, .05, master); }
-function stopChannelAudio() {
-  clearInterval(grooveTimer); grooveTimer = null;
-  if (bus) { const old = bus; old.gain.setTargetAtTime(0, actx.currentTime, .05); setTimeout(() => old.disconnect(), 700); bus = null; }
-  held.forEach(n => { try { n.stop(actx.currentTime + .6); } catch (e) {} }); held = [];
-}
-/* Underground electronic, synthesized live. The intro is dark, minimal warehouse techno in F minor: four-to-the-floor
-   kick with a dubby rumble, off-beat hats, an acid line whose filter slowly opens and closes, a chord stab lost in delay.
-   The music channel's tracks are variations on it (see TRACKS): dub chords, a sub bass, broken electro drums, bleeps. */
-const ACID = [41, 41, 53, 41, 44, 41, 48, 41, 41, 51, 41, 44, 41, 53, 46, 41], ACID_ON = [1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1], ACID_ACC = [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0];
-function startUnderground(b, st = INTRO) {
-  const STEP = 60 / st.bpm / 4, K = st.key, CH = [65, 68, 72, 75].map(m => m + K), PENTA = [77, 80, 82, 84, 87, 89].map(m => m + K);
-  // vinyl crackle, for the late-night one
-  if (st.crackle) { const c = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
-    c.buffer = noiseBuf; c.loop = true; f.type = 'highpass'; f.frequency.value = 3500; g.gain.value = .012; c.connect(f); f.connect(g); g.connect(b); c.start(); held.push(c); }
-  // rumble: the kick sent into a dark, feeding-back delay
-  const rumble = actx.createDelay(1), rfb = actx.createGain(), rlp = actx.createBiquadFilter(), rIn = actx.createGain();
-  rumble.delayTime.value = STEP * 2; rfb.gain.value = .55; rlp.type = 'lowpass'; rlp.frequency.value = 180; rIn.gain.value = .5;
-  rIn.connect(rlp); rlp.connect(rumble); rumble.connect(rfb); rfb.connect(rlp); rumble.connect(b);
-  // dub delay for the stab, dotted eighths, darker each repeat
-  const dub = actx.createDelay(1), dfb = actx.createGain(), dlp = actx.createBiquadFilter();
-  dub.delayTime.value = STEP * 3; dfb.gain.value = .5; dlp.type = 'lowpass'; dlp.frequency.value = 1400;
-  dub.connect(dlp); dlp.connect(dfb); dfb.connect(dub); dlp.connect(b);
-  const acidF = (time, f, acc) => {
-    const o = actx.createOscillator(), fl = actx.createBiquadFilter(), g = actx.createGain();
-    o.type = 'sawtooth'; o.frequency.value = mtof(f);
-    fl.type = 'lowpass'; fl.Q.value = 13;
-    fl.frequency.setValueAtTime(cut * (acc ? 3.2 : 1.9), time); fl.frequency.exponentialRampToValueAtTime(Math.max(80, cut * .5), time + .16);
-    env(g, time, acc ? .085 : .055, .003, .16);
-    o.connect(fl); fl.connect(g); g.connect(b); o.start(time); o.stop(time + .25);
-  };
-  let cut = 300, step = 0, next = actx.currentTime + .05;
-  const play = (n, time) => {
-    const bar = Math.floor(n / 16) % 16, p = n % 16;
-    cut = 260 + 900 * (.5 - .5 * Math.cos((n % 256) / 256 * Math.PI * 2));   // the filter breathes over 16 bars
-    const kick = bar >= 2 && bar !== 15, hit = st.kick === 'electro' ? [0, 6, 10].includes(p) || (p === 13 && bar % 2) : p % 4 === 0;
-    if (kick && hit) {
-      const k = tone('sine', 150, time, .34, .9, b); k.frequency.exponentialRampToValueAtTime(44, time + .09);
-      tone('sine', 150, time, .06, .25, rIn).frequency.exponentialRampToValueAtTime(44, time + .09);
-      noise(time, .012, 'highpass', 3000, .12, b);
-    }
-    if (p % 4 === 2) noise(time, .09, 'highpass', 8200, bar < 2 ? .05 : .09, b, .7);              // open hat on the off-beat
-    if (bar >= 4 && p % 2 === 1) noise(time, .02, 'highpass', 10000, p % 4 === 3 ? .03 : .018, b);  // ticking sixteenths
-    if (bar >= 4 && (p === 4 || p === 12)) { noise(time, .2, 'bandpass', 1300, .1, b, 1.4); noise(time + .012, .14, 'bandpass', 1100, .06, dub, 1.2); }
-    if (st.snare && bar >= 1 && (p === 4 || p === 12)) { noise(time, .14, 'bandpass', 2100, .16, b, .9); tone('triangle', 210, time, .06, .12, b); }
-    if (st.acid && ACID_ON[p] && bar !== 15) acidF(time, ACID[p] + K - (bar % 8 >= 6 ? 2 : 0), ACID_ACC[p]);
-    if (st.sub && bar >= 2 && p % 4 === 2) tone('sine', mtof(29 + K + (bar % 8 >= 6 ? -2 : 0)), time, .2, .32, b, .01);   // sub bass between the kicks
-    if (st.stab === 'sparse' && p === 6 && bar % 2 === 1) CH.forEach(m => tone('sawtooth', mtof(m), time, .12, .018, dub, .004));
-    if (st.stab === 'dub' && (p === 2 || (p === 10 && bar % 2))) CH.forEach((m, i) => tone(i % 2 ? 'sawtooth' : 'square', mtof(m - (bar % 4 === 3 ? 2 : 0)), time, .16, .016, dub, .006));
-    if (st.bleeps && bar >= 1 && (p === 3 || p === 11 || (p === 14 && bar % 2))) tone('sine', mtof(PENTA[(n * 7 + bar) % PENTA.length]), time, .09, .05, dub);
-  };
-  const tk = () => { while (next < actx.currentTime + .15) { play(step, next); next += STEP; step++; } };
-  tk(); grooveTimer = setInterval(tk, 25);
-}
-function startPad(b, root) {
-  const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 2;
-  const lfo = actx.createOscillator(), lg = actx.createGain(); lfo.frequency.value = .09; lg.gain.value = 380;
-  lfo.connect(lg); lg.connect(f.frequency); lfo.start(); held.push(lfo);
-  const g = actx.createGain(); g.gain.setValueAtTime(0, actx.currentTime); g.gain.linearRampToValueAtTime(1, actx.currentTime + 2.5);
-  f.connect(g); g.connect(b);
-  [root - 12, root, root + 7, root + 10, root + 15].forEach((m, i) => [-6, 6].forEach(det => {
-    const o = actx.createOscillator(), og = actx.createGain();
-    o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = det + i; og.gain.value = .018;
-    o.connect(og); og.connect(f); o.start(); held.push(o);
-  }));
-}
-function startChannelAudio() {
-  stopChannelAudio();
-  if (!soundOn || !powered) return;
-  bus = actx.createGain(); bus.connect(master);
-  const b = bus, k = kindOf(cur);
-  if (k === 'montage') startUnderground(b, INTRO);
-  else if (k === 'music') { trackAt = performance.now(); startUnderground(b, TRACKS[trackIdx]); }
-  else if (k === 'work') { const w = WORKS.find(w => w.ch === cur); if (!w.vimeo || vimeoBlocked) startPad(b, w.root); }
-  else if (k === 'bars') { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 1000; g.gain.value = .03; o.connect(g); g.connect(b); o.start(); held.push(o); }
-  else { const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain(); s.buffer = noiseBuf; s.loop = true; f.type = 'highpass'; f.frequency.value = 900; g.gain.value = .05; s.connect(f); f.connect(g); g.connect(b); s.start(); held.push(s); }
-}
-const soundBtn = $('sound');
-function setSound(on) {
-  soundAsked = true; ensureAudio(); actx.resume();
-  soundOn = on; document.body.classList.toggle('sound-on', on);
-  master.gain.setTargetAtTime(on ? .85 : 0, actx.currentTime, .06);
-  volAngle = on ? -1.2 : 2.2;  // knob turns clockwise when on
-  soundBtn.setAttribute('aria-pressed', on); soundBtn.textContent = on ? 'Sound on' : 'Sound off';
-  $('dvol').setAttribute('aria-pressed', on);
-  if (on) startChannelAudio(); else stopChannelAudio();
-  vimeoSound(); updateDeck();
-  if (powered) vosd = { text: 'VOLUME ' + (on ? '▮▮▮▮▮▮▮▯▯▯' : '▯▯▯▯▯▯▯▯▯▯'), until: performance.now() + 1800 };
-}
-function setPower(on) {
-  powered = on; powerAt = performance.now();
-  ledMat.emissiveIntensity = on ? 3 : 0;
-  $('dpow').setAttribute('aria-pressed', on);
-  if (on) {
-    chStart = performance.now() + 500; staticUntil = 0;
-    setTimeout(() => powered && showCh(), 900);
-    setTimeout(() => powered && spawnWave(1.2), 700);
-    if (soundOn) { tone('sine', 60, actx.currentTime, .3, .25, master); startChannelAudio(); }
-  } else if (actx) stopChannelAudio();
-}
-soundBtn.addEventListener('click', () => setSound(!soundOn));
-// browsers keep a page quiet until the visitor does something, so the first tap, click or key anywhere brings the sound up
-let soundAsked = false;
-['pointerup', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, e => {
-  if (soundAsked) return; soundAsked = true;
-  if (soundOn || (e.target.closest && e.target.closest('#sound, #dvol, #dtPlay')) || (e.key && /^(m|Tab|Shift|Meta|Alt|Control)$/.test(e.key))) return;
-  setSound(true);
-}, true));
-$('dvol').addEventListener('click', () => setSound(!soundOn));
-$('dpow').addEventListener('click', () => setPower(!powered));
-$('back').addEventListener('click', () => setZoom(false));
-function setTrack(i) {
-  trackIdx = (i + TRACKS.length) % TRACKS.length;
-  if (soundOn && kindOf(cur) === 'music') { clickBurst(); startChannelAudio(); }
-  trackAt = performance.now(); caption();
-}
-[['trPrev', -1], ['dtPrev', -1], ['trNext', 1], ['dtNext', 1]].forEach(([id, d]) => $(id).addEventListener('click', () => setTrack(trackIdx + d)));
-if (TRACKS.length < 2) $('dtPrev').hidden = $('dtNext').hidden = true;
-$('dtPlay').addEventListener('click', () => setSound(!soundOn));
-const presetWrap = $('presets');
-for (let c = 2; c <= BARS_CH; c++) {
-  const b = document.createElement('button'); b.className = 'key' + (kindOf(c) === 'snow' ? ' dead' : ''); b.textContent = c;
-  const w = WORKS.find(w => w.ch === c);
-  const name = c === 2 ? 'Selected Work' : c === MUSIC_CH ? 'Music' : w ? w.title : c === BARS_CH ? 'Stand by' : 'No signal';
-  b.title = name; b.setAttribute('aria-label', `Channel ${c}: ${name}`);
-  b.addEventListener('click', () => setChannel(c)); presetWrap.appendChild(b);
-}
-$('prev').addEventListener('click', () => setChannel(cur - 1));
-document.querySelectorAll('.sections a[data-ch]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault(); history.replaceState(null, '', a.getAttribute('href'));
-  setChannel(a.dataset.ch === 'music' ? MUSIC_CH : +a.dataset.ch);
-}));
-$('next').addEventListener('click', () => setChannel(cur + 1));
-addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setChannel(cur + 1); }
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setChannel(cur - 1); }
-  else if (e.key === 'm') setSound(!soundOn);
-  else if (e.key === 'p') setPower(!powered);
-  else if (e.key === 'Escape' && zoomTo > 0) setZoom(false);
-  else if ((e.key === 'Enter' || e.key === 'z') && zoomTo < 1 && e.target === document.body) setZoom(true);
-});
-
-/* --- wall colors --- */
-const WALLS = [
-  { id: 'avocado', name: 'Avocado', wall: '#a9ab83' },
-  { id: 'harvest', name: 'Harvest gold', wall: '#d2a650' },
-  { id: 'teal', name: 'Deep teal', wall: '#3f6a6c' },
-  { id: 'rose', name: 'Dusty rose', wall: '#c39690' },
-  { id: 'bone', name: 'Bone', wall: '#ddd5c2' },
-  { id: 'oxblood', name: 'Oxblood', wall: '#6a2a26' },
-];
-const swWrap = $('swatches');
-function setWall(w) {
-  wallMat.color.set(w.wall);
-  const f = new THREE.Color(w.wall).multiplyScalar(.06); scene.fog.color.copy(f); scene.background = f;
-  swWrap.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === w.id));
-  try { localStorage.setItem('wall', w.id); } catch (e) {}
-}
-WALLS.forEach(w => {
-  const b = document.createElement('button'); b.className = 'sw'; b.dataset.id = w.id;
-  b.style.background = w.wall; b.title = w.name; b.setAttribute('aria-label', `Wall color: ${w.name}`);
-  b.addEventListener('click', () => setWall(w)); swWrap.appendChild(b);
-});
-let saved = null; try { saved = localStorage.getItem('wall'); } catch (e) {}
-setWall(WALLS.find(w => w.id === saved) || WALLS[0]);
-
-/* =========================================================
-   LOOP
-   ========================================================= */
-/* --- Vimeo: the player is laid over the glass and follows the camera --- */
-const vbox = $('vbox');
-let vFrame = null, vId = null, vimeoBlocked = false;
-addEventListener('securitypolicyviolation', e => { if (/vimeo/.test(e.blockedURI || '')) { vimeoBlocked = true; dropVimeo(); } });
-const landscapePhone = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 540px)');
-let fullP = 0;
-// how far the cropped film overflows its window, and where you've dragged it to (-1..1 each way)
-const vOver = { x: 0, y: 0 }, pan = { x: 0, y: 0 };
-let dragHinted = false, vAt = 0, steppedIn = false;
-const invite = $('invite');
-invite.innerHTML = `<span class="hop">▲</span><span class="tape">${matchMedia('(pointer: coarse)').matches ? 'Tap the screen to watch' : 'Click the screen to watch'}</span>`;
-const floorSpot = new THREE.Vector3(0, 0, 0);
-const neon = $('neon'), tvTop = new THREE.Vector3(0, LEG + CH + .03, 0);
-neon.addEventListener('click', () => { if (!soundOn) setSound(true); });
-function placeNeon(now) {
-  // a flickering neon sign on the wall above the set, until the sound is up
-  const on = !soundOn && powered && now - born > 2200 && zoomTo === 0 && !document.body.classList.contains('filmfull');
-  neon.classList.toggle('on', on); if (!on) return;
-  const v = tvTop.clone().project(camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
-  const w = neon.offsetWidth, h = neon.offsetHeight, head = document.querySelector('.ui header').getBoundingClientRect();
-  // above the set if the wall has room under the name; on a short screen (a phone on its side) beside the set's top right
-  // corner instead; and if there's no room there either, the sound key below does the asking
-  let nx = x - w / 2, ny = y - h - 26;
-  if (ny < head.bottom + 4) {
-    const c = tvCorner.clone().project(camera);
-    nx = (c.x + 1) / 2 * innerWidth + 14; ny = Math.max(head.bottom + 4, (1 - c.y) / 2 * innerHeight - h / 2);
-    if (nx + w > innerWidth - 8) { neon.classList.remove('on'); return; }
-  }
-  neon.style.transform = `translate(${nx}px, ${ny}px)`;
-}
-const tvCorner = new THREE.Vector3(CW / 2, LEG + CH * .8, 0);
-// two strips of tape take turns on the floor: first how to watch, then how to change the channel (with arrows hopping over the buttons)
-const chInvite = $('chinvite'), hops = [[$('hopL'), $('prev')], [$('hopR'), $('next')]];
-let chChanged = false;
-function placeInvite(now) {
-  placeNeon(now);
-  const room = powered && zoomTo === 0 && zoomProgress(now) === 0 && !document.body.classList.contains('filmfull'), t = now - born;
-  // the channel tape is switched off: the screen itself says 'change the channel', so one hint on the floor is enough
-  const watch = room && !steppedIn && t > 3500 && t < 18000, chan = false;
-  invite.classList.toggle('on', watch); chInvite.classList.toggle('on', chan);
-  hops.forEach(([h, b]) => {
-    h.classList.toggle('on', chan && !b.hidden); if (!chan) return;
-    const r = b.getBoundingClientRect(); h.style.transform = `translate(${r.left + r.width / 2 - h.offsetWidth / 2}px, ${r.top - h.offsetHeight - 10}px)`;
+/* ---------- going in ---------- */
+function enter(id) {
+  if (focus) return;
+  const P = PIECES.find(p => p.id === id); if (!P) return;
+  focus = id; setHover(id); document.body.classList.add('inside');
+  if (portrait) panTarget = Math.max(-2.4, Math.min(2.4, pieces[id].group.position.x * .9));
+  const v = viewOf(id);
+  flyTo(v.pos, v.look, 1300, () => {
+    if (P.go) { $('fade').classList.add('on'); setTimeout(() => { location.href = P.go; }, reduce ? 0 : 420); }
+    else if (P.open === 'kaleidobox') { history.replaceState(null, '', '#kaleidobox'); Kaleidobox.open(leave); }
+    else if (P.card) { const [eb, t, txt] = P.card; $('cardEyebrow').textContent = eb; $('cardTitle').textContent = t; $('cardText').textContent = txt;
+      $('card').hidden = false; requestAnimationFrame(() => $('card').classList.add('open')); $('cardBack').focus(); }
   });
-  if (!watch && !chan) return;
-  // it sits on the floor, just in front of the set's feet
-  const v = floorSpot.clone().project(camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
-  for (const el of [invite, chInvite]) el.style.transform = `translate(${x - el.offsetWidth / 2}px, ${y - el.offsetHeight / 2}px)`;
 }
-// the sideways set: a screen as large as the phone allows at the film's own shape, beside a slim control panel
-const insets = (() => { const d = document.createElement('div');
-  d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
-  document.body.appendChild(d); return () => { const c = getComputedStyle(d); return { t: parseFloat(c.paddingTop) || 0, r: parseFloat(c.paddingRight) || 0, b: parseFloat(c.paddingBottom) || 0, l: parseFloat(c.paddingLeft) || 0 }; }; })();
-function tvLayout(ar) {
-  const W = innerWidth, H = innerHeight, i = insets(), side = 66, gap = 14, rim = 12;
-  const ax = Math.max(i.l, rim) + rim, ay = Math.max(i.t, rim) + rim, aw = W - ax - Math.max(i.r, rim) - side - gap - rim, ah = H - ay - Math.max(i.b, rim) - rim;
-  let w = aw, h = w / ar; if (h > ah) { h = ah; w = h * ar; }
-  const x = ax + (aw - w) / 2, y = ay + (ah - h) / 2;
-  return { x, y, w, h, side: { x: x + w + rim + gap, y, w: side, h } };
+function leave() {
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  homeView(); flyTo(home.pos, home.look, 1200, () => { focus = null; document.body.classList.remove('inside'); setHover(null); });
 }
-const tvf = $('tvframe');
-// where the browser can't go full screen (iPhone), let the page scroll a little so a swipe tucks its bar away
-const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-function liftFor(on) {
-  const canFull = document.fullscreenEnabled && fsEl.requestFullscreen;
-  document.documentElement.classList.toggle('lift', on && !canFull && !standalone);
-  if (!on) { scrollTo(0, 0); $('tvfTip').classList.remove('on'); return; }
-  if (canFull || standalone) return;
-  setTimeout(() => { if (document.body.classList.contains('filmfull') && innerHeight < Math.min(screen.width, screen.height) - 8) {
-    $('tvfTip').classList.add('on'); setTimeout(() => $('tvfTip').classList.remove('on'), 3500); } }, 900);
-}
-addEventListener('scroll', () => { if (scrollY > 10) $('tvfTip').classList.remove('on'); }, { passive: true });
-$('tvfUp').addEventListener('click', () => setChannel(cur + 1));
-$('tvfDn').addEventListener('click', () => setChannel(cur - 1));
-const fsEl = document.documentElement;
-if (document.fullscreenEnabled && fsEl.requestFullscreen) {
-  $('tvfFull').hidden = false;
-  $('tvfFull').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : fsEl.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}));
-}
-tvf.addEventListener('pointerdown', e => { if (!e.target.closest('button') && !soundOn) setSound(true); });
-/* Every film has its own player, loaded and waiting (paused, silent) from the start. Turning to a channel brings that
-   player up and tells it to play with sound inside your tap, so picture and sound arrive together, like a real set. */
-const POOL = {};   // vimeo id -> { el, ready, dur, cue }
-let needTap = false, lastCheck = false;
-// While a player fetches the moment it was sent to, the glass shows static instead of the player's loading wheel.
-// Waiting players are parked ("cued") at a random moment ahead of time, so tuning in usually needs no fetch at all.
-// A jump within the same film is a cut, not a channel change: the picture just goes black for a beat instead.
-let vWait = false, vWaitAt = 0, vWaitT = null, vWaitCut = false;
-function waitFor(t, cut) { vWait = true; vWaitAt = performance.now(); vWaitT = t; vWaitCut = !!cut; }
-const cueUp = p => { if (p.dur) { p.cue = p.dur * (.06 + Math.random() * .82); poolPost(p, { method: 'setCurrentTime', value: p.cue }); } };
-// if a film won't come up, or the browser can barely draw the room, a tape offers the plain film list for a while
-let rescueAt = -1e9;
-function rescue() {
-  const now = performance.now(); if (now - rescueAt < 60000) return; rescueAt = now;
-  const a = $('filmlist'); a.classList.add('on'); a.tabIndex = 0; setTimeout(() => { a.classList.remove('on'); a.tabIndex = -1; }, 20000);
-}
-function tapHint(on) { needTap = on; $('taphint').classList.toggle('on', on); }
-// a film with an `hls` link (Vimeo's direct stream) plays in our own <video>, which starts faster and holds its sound;
-// it answers the same commands as the Vimeo player, so everything else treats the two alike
-const sendTo = (el, m) => el.cmd ? el.cmd(m) : el.contentWindow && el.contentWindow.postMessage(JSON.stringify(m), 'https://player.vimeo.com');
-const poolPost = (p, m) => sendTo(p.el, m);
-const nativeHls = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))
-  || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
-let hlsLib = null;
-const loadHls = () => hlsLib || (hlsLib = new Promise((ok, no) => {
-  const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
-  sc.onload = () => ok(window.Hls); sc.onerror = no; document.head.appendChild(sc);
-}));
-function filePlayer(key, w, title) {
-  const el = document.createElement('video'), p = { el, ready: false, dur: 0 };
-  el.muted = true; el.loop = true; el.playsInline = true; el.preload = INAPP ? 'metadata' : 'auto'; el.title = title; el.tabIndex = -1; el.style.opacity = 0;
-  el.setAttribute('playsinline', ''); el.setAttribute('muted', '');
-  const tell = d => setTimeout(() => onPlayer(p, d));
-  el.cmd = m => {
-    const v = m.value;
-    switch (m.method) {
-      case 'play': { const pr = el.play(); if (pr) pr.catch(() => { if (!el.muted) { el.muted = true; el.play().catch(() => {}); } }); break; }
-      case 'pause': el.pause(); break;
-      case 'setMuted': el.muted = !!v; break;
-      case 'setVolume': el.volume = Math.max(0, Math.min(1, v)); break;
-      case 'setCurrentTime': if (el.readyState > 0) el.currentTime = v; else el.addEventListener('loadedmetadata', () => { el.currentTime = v; }, { once: true }); break;
-      case 'getDuration': tell({ method: 'getDuration', value: el.duration || 0 }); break;
-      case 'getPaused': tell({ method: 'getPaused', value: el.paused }); break;
-      case 'getMuted': tell({ method: 'getMuted', value: el.muted }); break;
-    }
-  };
-  el.addEventListener('loadedmetadata', () => { if (!p.ready) tell({ event: 'ready' }); });
-  el.addEventListener('timeupdate', () => tell({ event: 'timeupdate', data: { seconds: el.currentTime, duration: el.duration || 0 } }));
-  el.addEventListener('play', () => tell({ event: 'play' })); el.addEventListener('pause', () => tell({ event: 'pause' }));
-  // if the stream won't play here, that film goes back to the Vimeo player
-  const fail = () => {
-    if (w.hlsFailed) return; w.hlsFailed = true; rescue();
-    Object.keys(POOL).filter(k => POOL[k].el.tagName === 'VIDEO' && k.replace('~', '') === w.vimeo).forEach(k => {
-      const was = POOL[k].el === vFrame; dropPlayer(POOL[k]); delete POOL[k];
-      if (was) { vFrame = null; vId = null; } else poolPlayer(k, w.vimeo, w.title);
-    });
-  };
-  el.addEventListener('error', () => setTimeout(fail));
-  if (nativeHls || !window.MediaSource) el.src = w.hls;
-  else loadHls().then(Hls => {
-    if (!Hls.isSupported()) { el.src = w.hls; return; }
-    // a film waiting off air keeps only a few seconds in hand, so the ones on either side don't crowd out the one you're watching
-    const h = new Hls(Object.assign({ capLevelToPlayerSize: true, startLevel: -1 }, INAPP ? { maxBufferLength: 10, maxMaxBufferLength: 20, backBufferLength: 10 } : {})); h.loadSource(w.hls); h.attachMedia(el); el.hls = h;
-    if (el !== vFrame && !key.endsWith('~')) hlsTier(el, false);
-    h.on(Hls.Events.ERROR, (ev, d) => { if (d.fatal) { console.warn('stream', w.title, d.details); setTimeout(fail); } });
-  }, () => { el.src = w.hls; });
-  vbox.appendChild(el); POOL[key] = p; laid = null;
-}
-// films waiting off air hold only a few seconds at the lowest picture; the one you tune to opens up to full quality
-function hlsTier(el, on) { const h = el.hls; if (!h) return; h.autoLevelCapping = on ? -1 : 0; h.config.maxBufferLength = on ? 30 : 6; }
-function dropPlayer(p) { if (p.el.hls) p.el.hls.destroy(); p.el.remove(); }
-function poolPlayer(key, id, title) {
-  const w = WORKS.find(w => w.vimeo === id);
-  if (w && w.hls && !w.hlsFailed) return filePlayer(key, w, title);
-  const el = document.createElement('iframe');
-  el.src = `https://player.vimeo.com/video/${id}?autoplay=0&muted=1&controls=0&title=0&byline=0&portrait=0&badge=0&loop=1&dnt=1&autopause=0&playsinline=1`;
-  el.allow = 'autoplay; fullscreen; picture-in-picture'; el.title = title; el.tabIndex = -1; el.style.opacity = 0;
-  vbox.appendChild(el); POOL[key] = { el, ready: false, dur: 0 }; laid = null;
-}
-function buildPool() {
-  if (vimeoBlocked) return;
-  // a phone on a mobile connection can't load every film at once, so it keeps only this film and the ones either side of it
-  // (inside Instagram and the like, only this one); a computer keeps them all waiting, so every channel comes up at once
-  let keep = WORKS.filter(w => w.vimeo);
-  if (!PHONE) { keep.filter(w => !POOL[w.vimeo]).forEach(w => poolPlayer(w.vimeo, w.vimeo, w.title)); return; }
-  const films = WORKS.filter(w => w.vimeo), i = films.findIndex(w => w.ch >= cur), at = i < 0 ? films.length : i;
-  const here = films[at] && films[at].ch === cur;
-  keep = INAPP ? [films[at % films.length]]
-    : [films[(at - 1 + films.length) % films.length], films[at % films.length], films[(at + (here ? 1 : 0)) % films.length]];
-  keep = keep.filter((w, j, a) => a.indexOf(w) === j);
-  const ids = keep.map(w => w.vimeo);
-  Object.keys(POOL).forEach(k => { const p = POOL[k]; if ((k.endsWith('~') ? k.slice(0, -1) !== vId : !ids.includes(k)) && p.el !== vFrame) { dropPlayer(p); delete POOL[k]; } });
-  keep.filter(w => !POOL[w.vimeo]).forEach(w => poolPlayer(w.vimeo, w.vimeo, w.title));
-}
-// the film on screen gets a twin, parked at the next moment, so a cut in the room is an instant swap: a true jump cut
-const twinOf = id => id + '~';
-function ensureTwin(id) { const w = WORKS.find(w => w.vimeo === id); if (w && !INAPP && !POOL[twinOf(id)] && !vimeoBlocked) poolPlayer(twinOf(id), id, w.title + ' (next cut)'); }
-setTimeout(buildPool, 1200);
-function dropVimeo() { killVimeo(); Object.keys(POOL).forEach(k => { dropPlayer(POOL[k]); delete POOL[k]; }); }
-function filmState() { vWait = false; tapHint(false); laid = null; vDur = 0; snipping = false; vTime = 0; vPaused = userPaused = scrubbing = false; scrub.hidden = true; $('scPlay').textContent = '❚❚'; }
-function killVimeo() {
-  if (vFrame) { vSend({ method: 'pause' }); vSend({ method: 'setMuted', value: true }); vFrame.style.opacity = 0; hlsTier(vFrame, false); const old = Object.values(POOL).find(p => p.el === vFrame); if (old) cueUp(old); }
-  filmState(); vFrame = null; vId = null; vbox.hidden = true; fullP = 0; vbox.style.zIndex = 0; document.body.classList.remove('filmfull');
-}
-function makeVimeo(id) {
-  buildPool(); const p = POOL[id]; if (!p) return;
-  if (vFrame && vFrame !== p.el) { vSend({ method: 'pause' }); vSend({ method: 'setMuted', value: true }); vFrame.style.opacity = 0; hlsTier(vFrame, false); const old = Object.values(POOL).find(o => o.el === vFrame); if (old) cueUp(old); }
-  vbox.hidden = false; vId = id; vAt = performance.now(); vFrame = p.el; vFrame.style.opacity = 1; hlsTier(vFrame, true); vDur = p.dur; laid = null;
-  waitFor(null); if (p.ready) filmStarted();
-  setTimeout(() => { if (vId === id) ensureTwin(id); }, 1500);
-}
-function filmStarted() {
-  // tuning in lands you somewhere in the middle, like a broadcast already running; stepping inside starts it from the top
-  const p = POOL[vId];
-  if (p && p.cue != null) { snipping = zoomTo < 1; snipAt = performance.now(); waitFor(p.cue); p.cue = null; }   // already parked somewhere: just roll
-  else if (vDur && zoomTo < 1) { const t = vDur * (.06 + Math.random() * .82); snipping = true; snipAt = performance.now(); waitFor(t); vSend({ method: 'setCurrentTime', value: t }); }
-  else waitFor(null);
-  vSend({ method: 'disableTextTrack' }); vKick();   // no captions over the picture
-  const f = vId;
-  [800, 2000].forEach(t => setTimeout(() => { if (vId === f) { vSend({ method: 'getMuted' }); vSend({ method: 'getPaused' }); } }, t));
-  // if it still hasn't started after a few seconds, the browser is holding it back until you touch the page: say so
-  setTimeout(() => { if (vId === f) { lastCheck = true; vSend({ method: 'getPaused' }); } }, 5000);
-}
-/* In the room the set plays a loop of random sections of the film; stepping in plays it whole, from the top. */
-let vDur = 0, snipAt = 0, snipping = false;
-function vSend(m) { if (vFrame) sendTo(vFrame, m); }
-addEventListener('message', e => {
-  if (e.origin !== 'https://player.vimeo.com') return;
-  const p = Object.values(POOL).find(p => p.el.contentWindow === e.source); if (!p) return;
-  let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
-  onPlayer(p, d);
-});
-function onPlayer(p, d) {
-  if (!d || !Object.values(POOL).includes(p)) return;
-  const active = p.el === vFrame && vId;
-  if (d.event === 'ready') {
-    p.ready = true; ['timeupdate', 'play', 'pause'].forEach(v => poolPost(p, { method: 'addEventListener', value: v }));
-    poolPost(p, { method: 'getDuration' });
-    if (active) filmStarted(); else poolPost(p, { method: 'pause' });
-    return;
-  }
-  if (d.method === 'getDuration' && d.value > 0) { p.dur = d.value; if (active && !vDur) { vDur = d.value; snipAt = 0; } else if (!active && p.cue == null) cueUp(p); return; }
-  if (!active) return;
-  if (d.method === 'getMuted' && d.value !== !soundOn && !needTap) vimeoSound();
-  else if (d.method === 'getPaused') {
-    if (d.value === true && powered && !userPaused) { vSend({ method: 'play' }); if (lastCheck && soundOn) tapHint(true); }
-    lastCheck = false;
-  }
-  else if (d.event === 'timeupdate' && d.data) {
-    if (vWait && (vWaitT == null || Math.abs(d.data.seconds - vWaitT) < 4) && d.data.seconds !== vTime) vWait = false;   // it's rolling
-    if (!scrubbing) vTime = d.data.seconds; if (d.data.duration > 0) vDur = d.data.duration; }
-  if (d.event === 'pause' || d.event === 'play') {
-    vPaused = d.event === 'pause'; $('scPlay').textContent = vPaused ? '▶' : '❚❚'; $('scPlay').setAttribute('aria-label', vPaused ? 'Play' : 'Pause');
-    if (d.event === 'play' && needTap) tapHint(false);
-  }
-}
-function snippets(now) {
-  const inRoom = zoomTo < 1 && fullP < .01;
-  if (!vId || !vDur) return;
-  if (!inRoom) { if (snipping) { snipping = false; waitFor(0); vSend({ method: 'setCurrentTime', value: 0 }); vSend({ method: 'play' }); } return; }
-  if (!snipping || now - snipAt > 9000) {
-    snipping = true; snipAt = now;
-    const now2 = POOL[vId], tw = POOL[twinOf(vId)];
-    if (tw && tw.ready && tw.cue != null && now2) {
-      // swap to the twin, already sitting on the next moment, and park the old one somewhere new for the cut after
-      const w = WORKS.find(w => w.vimeo === vId), v = w && w.vol || 1;
-      poolPost(tw, { method: 'setMuted', value: !soundOn }); poolPost(tw, { method: 'setVolume', value: soundOn ? v : 0 }); poolPost(tw, { method: 'play' });
-      tw.el.style.opacity = 1; now2.el.style.opacity = 0;
-      poolPost(now2, { method: 'pause' }); poolPost(now2, { method: 'setMuted', value: true });
-      POOL[vId] = tw; POOL[twinOf(vId)] = now2; vFrame = tw.el; vTime = tw.cue; tw.cue = null;
-      setTimeout(() => cueUp(now2), 400);
-      const f = vId; setTimeout(() => { if (vId === f) vSend({ method: 'getPaused' }); }, 1200);
-    } else {
-      const t = vDur * (.06 + Math.random() * .82);
-      waitFor(t, true); vSend({ method: 'setCurrentTime', value: t }); vSend({ method: 'play' });
-    }
-  }
-}
-function vKick() { vimeoSound(); if (!userPaused) vSend({ method: 'play' }); }
-/* scrubbing: drag along the bar, or arrow keys, to move through the film; it shows when you move or tap, and while paused */
-let vTime = 0, vPaused = false, userPaused = false, scrubbing = false, scrubSeen = 0, scrubSent = 0;
-const scrub = $('scrub'), scTrack = $('scTrack');
-const clockOf = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-function scrubTo(frac, final) {
-  if (!vDur) return;
-  vTime = Math.max(0, Math.min(vDur - .2, frac * vDur));
-  const now = performance.now();
-  if (final || now - scrubSent > 120) { scrubSent = now; vSend({ method: 'setCurrentTime', value: vTime }); }
-}
-const scAt = e => { const r = scTrack.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
-scTrack.addEventListener('pointerdown', e => { scrubbing = true; scTrack.setPointerCapture(e.pointerId); scrubTo(scAt(e)); e.stopPropagation(); });
-scTrack.addEventListener('pointermove', e => { if (scrubbing) scrubTo(scAt(e)); });
-const scEnd = e => { if (!scrubbing) return; scrubbing = false; scrubTo(scAt(e), true); };
-scTrack.addEventListener('pointerup', scEnd); scTrack.addEventListener('pointercancel', () => scrubbing = false);
-scTrack.addEventListener('keydown', e => {
-  const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!d || !vDur) return;
-  e.preventDefault(); e.stopPropagation(); scrubSeen = performance.now(); scrubTo((vTime + d) / vDur, true);
-});
-$('scPlay').addEventListener('click', () => { userPaused = !vPaused; vSend({ method: userPaused ? 'pause' : 'play' }); });
-['pointermove', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => scrubSeen = performance.now(), { passive: true }));
-function placeScrub(now, bx, by, bw, bh, inside) {
-  const show = inside && vDur > 0;
-  scrub.hidden = !show; if (!show) return;
-  const pad = Math.min(16, bw * .03), w = Math.min(bw - pad * 2, 720);
-  scrub.style.width = w + 'px';
-  scrub.style.transform = `translate(${bx + (bw - w) / 2}px, ${by + bh - 44 - pad}px)`;
-  scrub.classList.toggle('on', scrubbing || vPaused || now - scrubSeen < 2800 || document.activeElement === scTrack);
-  const f = Math.min(1, vTime / vDur);
-  $('scFill').style.width = f * 100 + '%'; $('scKnob').style.left = f * 100 + '%';
-  $('scA').textContent = clockOf(vTime); $('scB').textContent = clockOf(vDur);
-  scTrack.setAttribute('aria-valuenow', Math.round(f * 100)); scTrack.setAttribute('aria-valuetext', `${clockOf(vTime)} of ${clockOf(vDur)}`);
-}
-// any tap while a film is on gives the player another go at sound, in case the browser held it back
-// sound may only start as a tap ends (on phones), so every tap, click or key gives the film another go at it
-['pointerup', 'touchend', 'click', 'keydown'].forEach(t => addEventListener(t, () => setTimeout(() => { if (vId && soundOn) { tapHint(false); vKick(); } }), true));
-function vimeoSound() {
-  if (!vFrame) return;
-  const send = m => sendTo(vFrame, m);
-  // `vol` on a film evens out its level against the others (1 is as uploaded)
-  const w = WORKS.find(w => w.vimeo === vId), v = w && w.vol || 1;
-  send({ method: 'setMuted', value: !soundOn }); send({ method: 'setVolume', value: soundOn ? v : 0 });
-}
-const vCorners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3(SX + a * SW / 2 * .985, CY + b * SH / 2 * .985, FZ + .04));
-function syncVimeo(now) {
-  const w = WORKS.find(w => w.ch === cur);
-  // the next film is asked for as soon as the channel turns (inside your tap, so the browser lets its sound play)
-  // and stays out of sight under the static until the picture settles
-  const want = powered && now - powerAt > 1000 && w && w.vimeo && !vimeoBlocked ? w.vimeo : null;
-  if (want !== vId) { if (want && vId) filmState(); else killVimeo(); if (want) makeVimeo(want); }
-  // a channel change shows only a short burst of static; if the film is still coming, the screen waits in black
-  if (vWait && !vWaitCut && now - vWaitAt > 250) vWaitCut = true;
-  if (vWait && now - vWaitAt > 2000) vWait = false;
-  if (vWait && !vWaitCut) staticUntil = Math.max(staticUntil, now + 40);
-  vbox.classList.toggle('cut', vWait && vWaitCut);
-  if (vId) vbox.style.opacity = now < staticUntil ? 0 : '';
-  if (!vId) return;
-  snippets(now);
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (const c of vCorners) {
-    const v = c.clone().project(camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
-    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-  }
-  // on the set the film fills the 4:3 tube; stepping in opens it to the whole display above the deck
-  const zp = zoomProgress(now), deckH = zp > 0 ? $('deck').offsetHeight : 0;
-  const L = (a, b) => a + (b - a) * zp;
-  let bx = L(x0, 0), by = L(y0, 0), bw = L(x1 - x0, innerWidth), bh = L(y1 - y0, innerHeight - deckH);
-  let radius = L(.045 / SW * (x1 - x0), 0), crt = 1 - zp * .75;
-  // phone turned sideways: the film takes the whole screen, edge to edge
-  const full = landscapePhone.matches;
-  const dt = Math.min(.1, (now - (syncVimeo.last || now)) / 1000); syncVimeo.last = now;
-  fullP += ((full ? 1 : 0) - fullP) * (reduce ? 1 : 1 - Math.exp(-dt * 7));
-  if (Math.abs(fullP - (full ? 1 : 0)) < .002) fullP = full ? 1 : 0;
-  if (full !== document.body.classList.contains('filmfull')) liftFor(full);
-  document.body.classList.toggle('filmfull', full);
-  if (fullP > .001) {
-    const F = (a, b) => a + (b - a) * fullP, T = tvLayout(w.aspect || 16 / 9);
-    bx = F(bx, T.x); by = F(by, T.y); bw = F(bw, T.w); bh = F(bh, T.h);
-    radius = F(radius, 14); crt = F(crt, .3);
-    const bz = $('tvfBezel').style, sd = $('tvfSide').style;
-    bz.left = T.x - 8 + 'px'; bz.top = T.y - 8 + 'px'; bz.width = T.w + 16 + 'px'; bz.height = T.h + 16 + 'px';
-    sd.left = T.side.x + 'px'; sd.top = T.side.y + 'px'; sd.width = T.side.w + 'px'; sd.height = T.side.h + 'px';
-    $('tvfCh').textContent = String(cur).padStart(2, '0');
-  }
-  tvf.style.opacity = fullP;
-  vbox.style.zIndex = fullP > .01 ? 20 : 0;
-  // crop to cover: centered, no letterbox, horizontal or vertical
-  // `aspect` is the video frame; `picture` is the image inside it when the film has black bars baked in.
-  // On the set we crop past the bars; stepping in (or full screen) shows the whole frame.
-  const ar = w.aspect || 16 / 9, pa = w.picture || ar, open = Math.max(zp, fullP);
-  // stepped in on a computer the whole frame shows, bars and all (a 4:3 film keeps its sides); an upright phone fills and lets you drag
-  const fwRoom = Math.max(bw, bh * pa), fwFull = PHONE ? Math.max(bw, bh * ar) : Math.min(bw, bh * ar);
-  const fw = fwRoom + (fwFull - fwRoom) * open, fh = fw / ar;
-  // where the film overflows its window (upright phones, mostly), a drag slides it to choose the frame
-  const live = zp * (1 - fullP);
-  vOver.x = (fw - bw) * live; vOver.y = (fh - bh) * live;
-  // the first time a cropped film is up on a touch screen, say that it can be moved
-  // (and, held upright, that turning the phone fills the screen with it)
-  if (!dragHinted && zp === 1 && fullP === 0 && now - vAt > 1800 && matchMedia('(pointer: coarse)').matches) {
-    const crop = vOver.x + vOver.y > 40, upright = innerHeight > innerWidth;
-    if (crop || upright) {
-      dragHinted = true;
-      $('draghint').innerHTML = crop && upright ? 'Drag the film to reframe<b>Turn your phone for full screen</b>' : crop ? 'Drag the film to reframe' : 'Turn your phone for full screen';
-      $('draghint').classList.add('on'); setTimeout(() => $('draghint').classList.remove('on'), 4200);
-    }
-  }
-  placeFilm(bx, by, bw, bh, fw, fh, (bw - fw) / 2 + pan.x * vOver.x / 2, (bh - fh) / 2 + pan.y * vOver.y / 2, radius, crt);
-  placeScrub(now, bx, by, bw, bh, Math.max(zp, fullP) > .98);
-}
-// Resizing the player restarts its layout and can make it switch video quality, which stalls playback on phones.
-// So the player keeps one size while the set drifts and sways, and small changes are made with a transform;
-// it is only resized when the shape really changes (stepping in, turning the phone).
-let laid = null;
-function placeFilm(bx, by, bw, bh, fw, fh, fl, ft, radius, crt) {
-  const off = (a, b) => Math.abs(a - b) / Math.max(1, b) > .04;
-  // every waiting player keeps the same size and place as the one on screen, so any of them can come up at once
-  const frames = Object.values(POOL).map(p => p.el);
-  if (!laid || off(bw, laid.bw) || off(bh, laid.bh) || off(fw, laid.fw)) {
-    laid = { bw, bh, fw, fh };
-    vbox.style.width = bw + 'px'; vbox.style.height = bh + 'px';
-    frames.forEach(f => { f.style.width = fw + 'px'; f.style.height = fh + 'px'; });
-  }
-  const sx = bw / laid.bw, sy = bh / laid.bh, k = fw / laid.fw, tf = `translate(${fl / sx}px, ${ft / sy}px) scale(${k / sx}, ${k / sy})`;
-  vbox.style.transform = `translate(${bx}px, ${by}px) scale(${sx}, ${sy})`;
-  frames.forEach(f => f.style.transform = tf);
-  vbox.style.borderRadius = radius + 'px'; vbox.style.setProperty('--crt', crt);
-}
+function closeCard() { $('card').classList.remove('open'); setTimeout(() => { $('card').hidden = true; }, 350); leave(); }
+$('cardBack').addEventListener('click', closeCard);
+$('card').addEventListener('click', e => { if (e.target === $('card')) closeCard(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('card').hidden) closeCard(); });
+// coming back from a page with the browser's back button
+addEventListener('pageshow', e => { if (e.persisted) { $('fade').classList.remove('on'); focus = null; document.body.classList.remove('inside'); homeView(); cam.pos.copy(home.pos); cam.look.copy(home.look); fly = null; } });
+if (location.hash === '#kaleidobox') setTimeout(() => enter('kbox'), 900);
 
-/* --- psychedelic layer: light trails, energy waves, prism light --- */
-const psy = $('psy'), pctx = psy.getContext('2d');
-let psyW = 0, psyH = 0;
-function psyResize() { psyW = psy.width = innerWidth; psyH = psy.height = innerHeight; }
-psyResize(); addEventListener('resize', psyResize);
-const trail = [], energyWaves = [];
-let lastBeatWave = 0;
-addEventListener('pointermove', e => {
-  const now = performance.now(), last = trail[trail.length - 1];
-  // stutter: only leave a mark every so often, so the trail breaks into spaced-out echoes
-  if (last && (Math.hypot(e.clientX - last.x, e.clientY - last.y) < 34 || now - last.t < 45)) return;
-  trail.push({ x: e.clientX, y: e.clientY, t: now, h: (now / 9) % 360 }); if (trail.length > 70) trail.shift();
-}, { passive: true });
-function spawnWave(strength) { if (!reduce) energyWaves.push({ t: performance.now(), s: strength }); }
-const tubeC = new THREE.Vector3(SX, CY, FZ + .04);
-/* The trip: a Moorish star lattice on the wall and floor that slowly turns, tips, swells and changes colour.
-   The lattice is drawn once as a tile; a slow, tiny 112-pixel-wide colour field decides where it glows and in what hue.
-   The two are combined a few times a second into one sheet, and each frame only moves that sheet, so it costs next to nothing.
-   The set itself is left clear. */
-const trip = document.createElement('canvas'), tripCtx = trip.getContext('2d'), TRIP_W = 112;
-const lay = document.createElement('canvas'), layCtx = lay.getContext('2d');
-let tripImg = null, tripAt = 0, lattice = null;
-const tvBox = [-1, 1].flatMap(a => [0, 1].map(b => new THREE.Vector3(a * CW / 2, LEG + b * CH, CD / 2)));
-function makeLattice(S) {
-  // one tile of a zellige-style lattice: an eight-point star in the middle, its points running on to meet the
-  // neighbouring stars, and a small turned square where four tiles meet
-  const c = document.createElement('canvas'); c.width = c.height = S;
-  const x = c.getContext('2d'), m = S / 2, R = S * .3, r = R * .62;
-  x.strokeStyle = '#fff'; x.lineWidth = Math.max(1, S / 56); x.lineJoin = 'miter';
-  const pt = (a, d, ox = m, oy = m) => [ox + Math.cos(a) * d, oy + Math.sin(a) * d];
-  x.beginPath();
-  for (let k = 0; k < 16; k++) { const [px, py] = pt(k * Math.PI / 8 - Math.PI / 2, k % 2 ? r : R); x[k ? 'lineTo' : 'moveTo'](px, py); }
-  x.closePath(); x.stroke();
-  x.beginPath(); for (let k = 0; k < 8; k++) { const [px, py] = pt(k * Math.PI / 4 - Math.PI / 2 + Math.PI / 8, r * .62); x[k ? 'lineTo' : 'moveTo'](px, py); } x.closePath(); x.stroke();
-  x.beginPath();
-  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; const [ax, ay] = pt(a, R), [bx, by] = pt(a, m); x.moveTo(ax, ay); x.lineTo(bx, by); }
-  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; const [ax, ay] = pt(a, R), [bx, by] = pt(a, m * Math.SQRT2 - S * .12); x.moveTo(ax, ay); x.lineTo(bx, by); }
-  x.stroke();
-  for (const [cx, cy] of [[0, 0], [S, 0], [0, S], [S, S]]) {
-    x.beginPath(); for (let k = 0; k < 4; k++) { const [px, py] = pt(k * Math.PI / 2, S * .12, cx, cy); x[k ? 'lineTo' : 'moveTo'](px, py); } x.closePath(); x.stroke();
-  }
-  return c;
-}
-function drawTrip(now, room) {
-  // the lattice sheet is half the room's resolution but half again as big as the screen, so it can turn and breathe without showing an edge
-  const lw = Math.ceil(psyW * .75), lh = Math.ceil(psyH * .75), th = Math.max(24, Math.round(TRIP_W * lh / lw));
-  if (trip.width !== TRIP_W || trip.height !== th) { trip.width = TRIP_W; trip.height = th; tripImg = tripCtx.createImageData(TRIP_W, th); tripAt = 0; }
-  if (lay.width !== lw || lay.height !== lh) { lay.width = lw; lay.height = lh; lattice = layCtx.createPattern(makeLattice(Math.round(Math.max(36, Math.min(psyW, psyH) / 14))), 'repeat'); tripAt = 0; }
-  if (now - tripAt > 220) {
-    tripAt = now;
-    // slow time: the glow takes a minute or so to wander across the sheet, and the colours turn over even more slowly
-    const t = now / 1000 * .3, d = tripImg.data, hueBase = t * 12, cxm = TRIP_W / 2, cym = th / 2;
-    for (let y = 0, i = 0; y < th; y++) for (let x = 0; x < TRIP_W; x++, i += 4) {
-      const dx = x - cxm, dy = y - cym, r = Math.sqrt(dx * dx + dy * dy);
-      const w = Math.sin(x * .07 + t * .35) + Math.sin(y * .08 - t * .27 + Math.sin(x * .04 + t * .2) * 2) + Math.sin(r * .12 - t * .5);
-      const band = .5 + .5 * Math.sin(w * 1.6 + t * .3);
-      const h = (hueBase + w * 30 + r * .8) % 360 / 60, k = h | 0, f = h - k;
-      const q = 1 - f, rgb = [[1, f, 0], [q, 1, 0], [0, 1, f], [0, q, 1], [f, 0, 1], [1, 0, q]][k % 6];
-      d[i] = 90 + rgb[0] * 165; d[i + 1] = 90 + rgb[1] * 165; d[i + 2] = 90 + rgb[2] * 165; d[i + 3] = band * band * 255;
-    }
-    tripCtx.putImageData(tripImg, 0, 0);
-    layCtx.globalCompositeOperation = 'source-over'; layCtx.clearRect(0, 0, lw, lh);
-    layCtx.fillStyle = lattice; layCtx.fillRect(0, 0, lw, lh);
-    layCtx.globalCompositeOperation = 'source-in'; layCtx.imageSmoothingEnabled = true;
-    layCtx.drawImage(trip, 0, 0, lw, lh); layCtx.globalCompositeOperation = 'source-over';
-  }
-  // Every frame the sheet is laid down twice, each copy slowly turning, tipping as if seen at an angle, and swelling and
-  // shrinking on its own rhythm; where the two cross they make a soft moiré, so the pattern seems to move in depth.
-  const t = now / 1000, cx = psyW / 2, cy = psyH * .42;
-  pctx.save();
-  for (const k of [0, 1]) {
-    const dir = k ? -1 : 1, ph = k * 2.1;
-    const grow = 1 + .14 * Math.sin(t * .05 + ph) + .05 * Math.sin(t * .13 + ph * 1.7);
-    const rot = dir * t * .008 + .18 * Math.sin(t * .021 + ph);
-    const tipX = Math.cos(.32 * Math.sin(t * .031 + ph)), tipY = Math.cos(.32 * Math.sin(t * .027 + ph + 1));
-    const skew = .1 * Math.sin(t * .037 + ph);
-    pctx.setTransform(1, 0, 0, 1, cx + 30 * Math.sin(t * .02 + ph), cy + 20 * Math.cos(t * .017 + ph));
-    pctx.rotate(rot); pctx.transform(grow * tipX * (k ? 1.27 : 1), 0, skew, grow * tipY * (k ? 1.27 : 1), 0, 0);
-    pctx.globalAlpha = (PHONE ? .3 : .24) * room * (k ? .55 : 1);
-    pctx.drawImage(lay, -psyW * .75, -psyH * .75, psyW * 1.5, psyH * 1.5);
-  }
-  pctx.setTransform(1, 0, 0, 1, 0, 0);
-  // and the set is left clear: rub the pattern out over the TV, with a soft edge
-  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  for (const c of tvBox) { const v = c.clone().project(camera); x0 = Math.min(x0, (v.x + 1) / 2 * psyW); x1 = Math.max(x1, (v.x + 1) / 2 * psyW); y0 = Math.min(y0, (1 - v.y) / 2 * psyH); y1 = Math.max(y1, (1 - v.y) / 2 * psyH); }
-  const e = Math.max(14, (x1 - x0) * .06);
-  pctx.globalAlpha = 1; pctx.globalCompositeOperation = 'destination-out'; pctx.fillStyle = '#000';
-  pctx.fillRect(x0, y0, x1 - x0, y1 - y0);
-  const edge = (gx0, gy0, gx1, gy1, rx, ry, rw, rh) => { const g = pctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); pctx.fillStyle = g; pctx.fillRect(rx, ry, rw, rh); };
-  edge(x0, 0, x0 - e, 0, x0 - e, y0 - e, e, y1 - y0 + 2 * e); edge(x1, 0, x1 + e, 0, x1, y0 - e, e, y1 - y0 + 2 * e);
-  edge(0, y0, 0, y0 - e, x0, y0 - e, x1 - x0, e); edge(0, y1, 0, y1 + e, x0, y1, x1 - x0, e);
-  pctx.restore();
-}
-let psyAt = 0;
-function drawPsy(now, zp) {
-  // inside Instagram and the like the slow wall is redrawn at 20 frames a second, leaving the rest of the phone for the film
-  if ((INAPP || lowWall) && !trail.length && !energyWaves.length && now - psyAt < 50) return;
-  psyAt = now;
-  pctx.clearRect(0, 0, psyW, psyH);
-  if (reduce) return;
-  const v = tubeC.clone().project(camera), cx = (v.x + 1) / 2 * psyW, cy = (1 - v.y) / 2 * psyH, room = 1 - zp;
-  if (room > .01 && powered && !noWall) drawTrip(now, room);
-  // the music throws a wave on strong low beats
-  if (soundOn && analyser && kindOf(cur) === 'music') {
-    analyser.getByteFrequencyData(freqData);
-    let lo = 0; for (let i = 1; i < 8; i++) lo += freqData[i];
-    if (lo / (7 * 255) > .6 && now - lastBeatWave > 650) { spawnWave(.55); lastBeatWave = now; }
-  }
-  // prism: a faint spectrum fanning out of the glass and across the floor
-  if (powered && room > .02) {
-    const breathe = .065 + .025 * Math.sin(now / 1300);
-    pctx.save(); pctx.translate(cx, cy); pctx.rotate(.62 + Math.sin(now / 4200) * .05);
-    const len = Math.hypot(psyW, psyH), wid = Math.min(psyW, psyH) * .09;
-    const g = pctx.createLinearGradient(0, -wid, 0, wid);
-    for (let i = 0; i <= 6; i++) g.addColorStop(i / 6, `hsla(${i * 52},100%,60%,${breathe * room})`);
-    pctx.fillStyle = g; pctx.beginPath();
-    pctx.moveTo(0, -wid * .12); pctx.lineTo(len, -wid * 1.6); pctx.lineTo(len, wid * 1.6); pctx.lineTo(0, wid * .12); pctx.fill();
-    pctx.restore();
-  }
-  // energy waves rolling out from the screen
-  for (let i = energyWaves.length - 1; i >= 0; i--) {
-    const w = energyWaves[i], age = (now - w.t) / 2600;
-    if (age > 1) { energyWaves.splice(i, 1); continue; }
-    const r = 30 + age * Math.hypot(psyW, psyH) * .75;
-    for (let k = 0; k < 3; k++) {
-      pctx.beginPath(); pctx.arc(cx, cy, Math.max(1, r - k * 12), 0, Math.PI * 2);
-      pctx.strokeStyle = `hsla(${(now / 8 + k * 70 + age * 220) % 360},100%,65%,${(1 - age) * .3 * w.s})`;
-      pctx.lineWidth = 2 + (1 - age) * 7; pctx.stroke();
-    }
-  }
-  // ripple echoes behind the pointer: each one spreads outward and lets go slowly
-  const LIFE = 2600;
-  while (trail.length && now - trail[0].t > LIFE) trail.shift();
-  pctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < trail.length; i++) {
-    const p = trail[i], age = Math.max(0, (now - p.t) / LIFE), life = 1 - age, r = 3 + Math.pow(age, .6) * 46;
-    pctx.beginPath(); pctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-    pctx.strokeStyle = `hsla(${p.h + age * 120},100%,64%,${life * life * .45})`; pctx.lineWidth = 1 + life * 2.5; pctx.stroke();
-    if (r > 14) {
-      pctx.beginPath(); pctx.arc(p.x, p.y, r * .55, 0, Math.PI * 2);
-      pctx.strokeStyle = `hsla(${p.h + 180},100%,70%,${life * life * .25})`; pctx.lineWidth = 1; pctx.stroke();
-    }
-    const q = trail[i + 1];
-    if (q) {
-      pctx.setLineDash([2, 7]); pctx.beginPath(); pctx.moveTo(p.x, p.y); pctx.lineTo(q.x, q.y);
-      pctx.strokeStyle = `hsla(${p.h},100%,70%,${life * .3})`; pctx.lineWidth = 1.5; pctx.stroke(); pctx.setLineDash([]);
-    }
-    pctx.beginPath(); pctx.arc(p.x, p.y, 1 + life * 3.5, 0, Math.PI * 2);
-    pctx.fillStyle = `hsla(${p.h},100%,75%,${life * .6})`; pctx.fill();
-  }
-  pctx.globalCompositeOperation = 'source-over';
-}
+/* ---------- render ---------- */
+const tmp = new THREE.Vector3();
+let lastTV = 0, lastKB = 0;
+function frame(now) {
+  const t = now / 1000;
+  ptr.x += (ptr.tx - ptr.x) * .05; ptr.y += (ptr.ty - ptr.y) * .05;
+  panX += (panTarget - panX) * .08;
+  if (!focus && !fly) homeView();
+  if (fly) {
+    const p = Math.min(1, (now - fly.at) / fly.dur), k = ease(p);
+    cam.pos.lerpVectors(fly.fp, fly.tp, k); cam.look.lerpVectors(fly.fl, fly.tl, k);
+    if (p >= 1) { const d = fly.done; fly = null; d && d(); }
+  } else if (!focus) { cam.pos.lerp(home.pos, .08); cam.look.lerp(home.look, .08); }
+  const par = focus || reduce ? 0 : 1;
+  camera.position.set(cam.pos.x + ptr.x * .25 * par, cam.pos.y - ptr.y * .12 * par, cam.pos.z);
+  camera.lookAt(cam.look);
 
-const born = performance.now();
-const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
-let idleN = 0, psyClear = false;
-let picN = 0, shadowFrames = 3, halfN = 0, lastTouch = 0;
-/* Phones: the 3D set is drawn only when something about it changes (arriving, stepping in, a knob turning, the screen size),
-   and the picture is a plain canvas laid over its glass, so most frames ask nothing of the graphics chip. */
-const glassFx = document.createElement('div'); glassFx.className = 'glassfx';
-if (PHONE) { out.className = 'glass'; canvas.after(out, glassFx); }
-const gCorners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3(SX + a * SW / 2, CY + b * SH / 2, FZ + .04));
-let glDirty = true, lastW = 0, lastH = 0;
-function placeGlass(ps) {
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (const c of gCorners) { const v = c.clone().project(camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
-    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  const bw = x1 - x0, bh = y1 - y0, sx = Math.max(.001, Math.min(1, ps.sx)), sy = Math.max(.001, Math.min(1, ps.sy));
-  const tf = `translate(${x0 + bw * (1 - sx) / 2}px, ${y0 + bh * (1 - sy) / 2}px) scale(${bw / W * sx}, ${bh / H * sy})`;
-  out.style.transform = tf; out.style.opacity = ps.vis;
-  glassFx.style.transform = `translate(${x0}px, ${y0}px) scale(${bw / W}, ${bh / H})`;
-}
-['pointerdown', 'pointermove', 'touchmove'].forEach(t => addEventListener(t, () => lastTouch = performance.now(), { passive: true }));
-/* Self-tuning: for its first seconds the set watches how smoothly it is drawing. A device that can't keep up gets a softer
-   picture and a quieter wall, a step at a time, until it runs smoothly; a fast one is left exactly as it is. */
-let fpsN = 0, fpsT = 0, fpsLast = 0, fpsDone = false, tune = 0, lowWall = false, noWall = false;
-const DPR0 = renderer.getPixelRatio();
-function loop(now) {
-  requestAnimationFrame(loop);
-  // a film stuck loading, or under 15 frames a second: offer the film list
-  if (vWait && now - vWaitAt > 9000 && !document.hidden) rescue();
-  if (!fpsDone && now - born > 6000) {   // after the set has come up and the films have started loading
-    const dt = now - fpsLast; fpsLast = now;
-    if (dt < 1000) { fpsN++; fpsT += dt; }   // a gap this long is a hidden tab, not a slow one
-    if (fpsT > 4000) {
-      const fps = fpsN / fpsT * 1000; fpsN = fpsT = 0;
-      if (fps < 15) rescue();
-      if (fps < 30 && tune < 2) {
-        tune++; lowWall = true;   // the wall stays up, just drawn less often
-        renderer.setPixelRatio(tune === 1 ? Math.min(DPR0, 1) : .75); resize(); glDirty = true;
-      } else fpsDone = true;
-    }
+  // the live surfaces
+  if (now - lastTV > 66) { drawTV(t); lastTV = now; }
+  if (now - lastKB > (PHONE ? 50 : 33)) {
+    Kaleidobox.drawMandala(kbCtx, kbFace.width, t, { segs: 12, hue: 280 + Math.sin(t * .1) * 40, spin: .25, level: .25 + Math.sin(t * 1.3) * .08 });
+    kbTex.needsUpdate = true; lastKB = now;
   }
-  const life = (now - born) / 1000;
-  const ps = powerState(now);
-  // while a film fills the view (stepped in, or the sideways set), the 3D room behind it is hidden: draw it only now and then,
-  // so the phone's processor is free to play the video
-  const covered = vId && (fullP > .99 || zoomTo === 1 && zoomProgress(now) > .999);
-  if (covered && ++idleN % 20) { if (!psyClear) { pctx.clearRect(0, 0, psyW, psyH); psyClear = true; } syncVimeo(now); return; }
-  psyClear = false;
-  if (powered || ps.vis > 0) { renderPicture(now); drawOSD(now); if (!PHONE) { picTex.needsUpdate = true; if (++frameN % 5 === 0) sampleScreen(); } }
-  if (PHONE) {
-    if (innerWidth !== lastW || innerHeight !== lastH) { lastW = innerWidth; lastH = innerHeight; glDirty = true; }
-    const zpN = zoomProgress(now);
-    const still = !glDirty && now - born > 5000 && (zpN === 0 || zpN === 1) && Math.abs(dialAngle - dialShown) < .002
-      && Math.abs(volAngle - volShown) < .002 && now - pressAt > 300 && now - powerAt > 1600;
-    if (still) { placeGlass(ps); placeInvite(now); syncVimeo(now); drawPsy(now, zpN); return; }
-    glDirty = false;
-  }
-  if (shadowFrames > 0) { shadowFrames--; renderer.shadowMap.needsUpdate = true; }
-  Object.assign(tubeUniforms.sx, { value: ps.sx }); tubeUniforms.sy.value = ps.sy; tubeUniforms.bright.value = ps.b;
-  tubeUniforms.sat.value = ps.sat; tubeUniforms.vis.value = PHONE ? 0 : ps.vis; tubeUniforms.glow.value = ps.glow; tubeUniforms.time.value = life;
+  const kb = pieces.kbox.group.userData;
+  kb.disc.rotation.z = -t * .05; kb.disc.position.y = 1.62 + Math.sin(t * .8) * .025; kb.halo.position.y = kb.disc.position.y;
+  kb.halo.material.opacity = .1 + Math.sin(t * 1.3) * .04 + (hover === 'kbox' ? .12 : 0);
+  kb.glow.intensity = .8 + Math.sin(t * 1.3) * .15 + (hover === 'kbox' ? .5 : 0);
+  pieces.films.group.userData.glow.intensity = .45 + Math.random() * .1;
+  pieces.music.group.userData.needle.position.x = .17 + Math.sin(t * .3) * .09;
+  pieces.music.group.userData.dial.emissiveIntensity = hover === 'music' ? 1.2 : .7;
+  pieces.lab.group.userData.lamp.intensity = .8 + (hover === 'lab' ? .6 : 0) + Math.sin(t * 2) * .05;
+  for (const id in POOLS) { const s = POOLS[id], base = s.userData.base ?? (s.userData.base = s.intensity); s.intensity += ((hover === id ? base * 1.6 : base) - s.intensity) * .1; }
 
-  const lightUp = reduce ? 1 : ease(life / 2.6);
-  LIGHTS.forEach(([l, i]) => l.intensity = i * lightUp);
-  screenLight.color.copy(avg);
-  screenLight.intensity = ps.vis * Math.min(ps.b, 3) * (.35 + avgLuma * 2.2) * Math.min(ps.sy, 1) * .9 * (PHONE ? .8 : 1);
-
-  dialShown += (dialAngle - dialShown) * (reduce ? 1 : .22);
-  dialKnob.rotation.z = dialShown;
-  volShown += (volAngle - volShown) * .15; volKnob3.rotation.z = volShown;
-
-  ptr.x += (ptr.tx - ptr.x) * .04; ptr.y += (ptr.ty - ptr.y) * .04;
-  const dolly = reduce ? 0 : (1 - ease(life / 4.5)) * .6;
-  const drift = reduce || PHONE ? 0 : Math.sin(life * .17) * .03;   // phones hold the camera still
-  const zp = zoomProgress(now), fz = FZ + .045;
-  const rx = ptr.x * .16 + drift, ry = lookY + .1 - ptr.y * .06, rz = dist + dolly;
-  const zx = SX + ptr.x * .006, zy = CY - zoomShift - ptr.y * .004, zz = fz + zoomDist;
-  camera.position.set(rx + (zx - rx) * zp, ry + (zy - ry) * zp, rz + (zz - rz) * zp);
-  camera.lookAt(SX * zp, lookY + (CY - zoomShift - lookY) * zp, fz * zp);
-  camera.updateMatrixWorld(); if (PHONE) placeGlass(ps); placeInvite(now); syncVimeo(now); drawPsy(now, zp);
   renderer.render(scene, camera);
-}
-caption();
-requestAnimationFrame(loop);
-requestAnimationFrame(() => $('curtain').classList.add('up'));
-const boot = () => setTimeout(() => { caption(); setPower(true); }, reduce ? 300 : 1700);
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot, boot);
-})();
-</script>
 
-<script>
-/* The browsers built into Instagram, Facebook, TikTok and the like get a small share of the phone, and the set struggles there.
-   A tape up top offers to open the site in the phone's own browser (Safari on an iPhone, Chrome on Android). It only goes
-   when tapped: jumping on its own left Instagram's browser on a dead page. */
-(() => {
-  const ua = navigator.userAgent;
-  if (!/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(ua)) return;
-  const url = location.href, android = /Android/i.test(ua);
-  const go = android
-    ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end'
-    : 'x-safari-' + url;
-  const a = document.getElementById('escape');
-  a.href = go; a.hidden = false;
-  a.innerHTML = `<span class="tape">Best in ${android ? 'Chrome' : 'Safari'} · tap to open ↗</span>`;
+  // cards ride on the objects
+  for (const id in pieces) {
+    const P = pieces[id], el = tags[id];
+    tmp.set(0, P.anchorY, 0).applyMatrix4(P.group.matrixWorld).project(camera);
+    const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1;
+    el.style.display = vis ? '' : 'none';
+    if (vis) el.style.transform = `translate(${(tmp.x + 1) / 2 * innerWidth}px,${(1 - tmp.y) / 2 * innerHeight}px) translate(-50%,-100%)`;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 <script src="wordmark.js"></script>
-</body></html>
+</body>
+</html>
