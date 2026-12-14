@@ -1,8 +1,8 @@
 # colinblackshear.com
 
-Colin Blackshear's site. Visitors land on a 3D 1970s TV that powers on and plays a reel. A channel dial flips between films and music.
+Colin Blackshear's site. Visitors land in the studio, a 3D room where each body of work is an object to click into. The films live in a 3D 1970s TV (`tv/`) that powers on and plays a reel; a channel dial flips between films and music.
 
-- `index.html` holds the whole site for now: the 3D set (Three.js), the channels, and the sound.
+- `index.html` is the studio. `tv/index.html` is the TV room: the 3D set (Three.js), the channels, and the sound.
 - The films are streamed from Vimeo. Each channel's entry in the `WORKS` list takes a `vimeo` id.
 - Every push to `main` deploys to GitHub Pages.
 
@@ -18,8 +18,8 @@ The Rhythm Composer's MP3 download uses LAME (https://lame.sourceforge.net) thro
 
 `music/` is the radio. Stations come from `music/tracks.js`: drop an audio file in `music/tracks/` and add a line there. `wordmark.js` draws the neon name on any `<svg data-wordmark>`.
 
-## The studio (prototype)
+## The studio
 
-`studio/` is the artist's room: one 3D space where each body of work is an object you click into. The TV goes to the films, the radio to `music/`, the door to `lab/`, the easel and the empty plinth show a short card for now, and the Kaleidobox on its plinth opens a playable teaser. Pieces are listed in `PIECES` at the top of the room's script.
+The homepage (`index.html`) is the artist's room: one 3D space where each body of work is an object you click into. The TV goes to `tv/`, the radio to `music/`, the door to `lab/`, the easel and the empty plinth show a short card for now, and the Kaleidobox on its plinth opens a playable teaser. Pieces are listed in `PIECES` at the top of the room's script.
 
-`studio/kaleidobox.js` is the teaser of Colin's Kaleidobox (the full app is at kaleidobox.app). Visitors get Play, Colin's scenes and two knobs; the rest of the rack is shown locked. The link, the rail of tools and the scenes are in `KB_CONFIG` and `SCENES` at the top, so the teaser can follow the real box as it changes. `#kaleidobox` opens it straight away.
+`studio/kaleidobox.js` is the teaser of Colin's Kaleidobox (the full app is at kaleidobox.app). Visitors get Play, Colin's scenes and two knobs; the rest of the rack is shown locked. The link, the rail of tools and the scenes are in `KB_CONFIG` and `SCENES` at the top, so the teaser can follow the real box as it changes. `#kaleidobox` on the homepage opens it straight away; the old `studio/` address redirects there.
