@@ -1,5 +1,6 @@
 // GitHub Pages can't send the two headers (COOP and COEP) that turn on shared memory. This service
-// worker adds them to this folder's own files; the first visit reloads once to start using it.
+// worker adds them to this folder's files and its subfolders' (pocket/ uses this same one); the first
+// visit reloads once to start using it.
 if (typeof window === 'undefined') {
   self.addEventListener('install', () => self.skipWaiting());
   self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -15,9 +16,10 @@ if (typeof window === 'undefined') {
     }));
   });
 } else if (!window.crossOriginIsolated) {
+  const worker = document.currentScript.src;
   window.isolationReady = (async () => {
     if (!navigator.serviceWorker || sessionStorage.getItem('kaleidobox-reloaded')) return;
-    await navigator.serviceWorker.register('isolation.js');
+    await navigator.serviceWorker.register(worker);
     await navigator.serviceWorker.ready;
     sessionStorage.setItem('kaleidobox-reloaded', '1');
     location.reload();
