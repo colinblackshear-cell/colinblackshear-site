@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kaleidobox (web test)</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #171310; overscroll-behavior: none; }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color: #f3e9d6; font: 16px/1.6 system-ui, sans-serif; }
+#loading b { font-size: 28px; }
+</style>
+</head>
+<body>
+<div id="loading"><b>Kaleidobox</b><span id="progress">Loading…</span></div>
+<script src="isolation.js"></script>
+<script>
+var Module = {
+  setStatus(text) { const m = /\((\d+)\/(\d+)\)/.exec(text), p = document.getElementById('progress'); if (p && m) p.textContent = 'Loading ' + Math.round(100 * m[1] / m[2]) + '%'; },
+  onAbort(what) { const p = document.getElementById('progress'); if (p) p.textContent = 'Kaleidobox stopped: ' + what; },
+};
+// The app needs memory its threads can share, which a browser allows only on an "isolated" page.
+(window.isolationReady || Promise.resolve()).then(() => {
+  if (!window.crossOriginIsolated) { document.getElementById('progress').textContent = 'This browser can\'t run the web version of Kaleidobox.'; return; }
+  const s = document.createElement('script'); s.src = 'kaleidobox.js'; document.body.appendChild(s);
+});
+</script>
+</body>
+</html>
