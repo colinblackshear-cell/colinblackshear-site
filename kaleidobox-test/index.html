@@ -4,25 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
 <title>Kaleidobox (web test)</title>
-<style>
-html, body { margin: 0; height: 100%; overflow: hidden; background: #171310; overscroll-behavior: none; }
-#loading { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color: #f3e9d6; font: 16px/1.6 system-ui, sans-serif; }
-#loading b { font-size: 28px; }
-</style>
 </head>
 <body>
-<div id="loading"><b>Kaleidobox</b><span id="progress">Loading…</span></div>
-<script src="isolation.js"></script>
+<!-- What both pages share: the loading screen, the card shown when the app can't run, and the start-up itself.
+     make_page.py puts it into each page. It's written in old JavaScript on purpose: an old browser has to be
+     able to read it to show the card. -->
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #171310; overscroll-behavior: none; }
+body { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+#shell { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; overflow: auto; background: radial-gradient(120% 90% at 50% 20%, #4a372b, #171310 75%); }
+#shell[hidden], #shell [hidden] { display: none; }
+#card { box-sizing: border-box; width: 100%; max-width: 340px; margin: auto; padding: 30px 26px 26px; text-align: center; color: #26211b; font: 600 15px/1.5 "Barlow", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif; background: linear-gradient(#f7f2e6, #e6dfcf); border: 3px solid #cfc09a; border-radius: 18px; box-shadow: 0 0 0 1px #8d7c56, 0 14px 40px rgba(0,0,0,.55); }
+#card svg { display: block; width: 78%; margin: 0 auto 18px; fill: #1f1a15; }
+#card h1 { margin: 0 0 8px; font: 800 13px/1.4 "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+#card p { margin: 0 0 10px; }
+#card .quiet { color: #6b6152; font-size: 14px; }
+#bar { height: 12px; margin: 4px 0 14px; padding: 2px; border-radius: 8px; background: #120d08; box-shadow: 0 0 0 2px #cfc09a, 0 0 0 3px #8d7c56; overflow: hidden; }
+#bar i { display: block; height: 100%; width: 100%; border-radius: 6px; background: linear-gradient(#ffcf6b, #f0a82a); transform-origin: 0 50%; transform: scaleX(.02); transition: transform .25s linear; }
+#bar.unknown i { width: 30%; transition: none; animation: slide 1.6s ease-in-out infinite alternate; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(233%); } }
+#card button, #card a { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; padding: 14px 10px; font: 800 15px/1.2 "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border: 0; border-radius: 12px; cursor: pointer; touch-action: manipulation; }
+#card button { color: #1f1a15; background: linear-gradient(#ffd27a, #eaa42c); box-shadow: 0 3px 0 #a87419; }
+#card a { color: #f1eada; background: linear-gradient(#45403a, #27231f); box-shadow: 0 3px 0 #0d0b09; }
+#card button:focus-visible, #card a:focus-visible { outline: 3px solid #1f8f86; outline-offset: 2px; }
+</style>
+<div id="shell">
+  <div id="card">
+    <svg viewBox="-60 -760 5760 1010" role="img" aria-label="Kaleidobox"><path d="M270 -88Q268 -80 273 -74Q277 -68 286 -65L308 -58Q318 -54 324 -47Q330 -41 330 -30Q330 -16 320 -8Q310 0 292 0H33Q14 0 7 -8Q0 -15 0 -26Q0 -38 8 -46Q15 -54 25 -57L52 -64Q62 -67 68 -74Q73 -82 78 -97Q82 -112 91 -144Q100 -176 112 -218Q123 -260 136 -308Q148 -355 160 -402Q173 -450 184 -491Q194 -533 202 -564Q210 -596 214 -611Q216 -622 212 -629Q208 -635 198 -638L174 -644Q165 -648 160 -654Q155 -660 155 -670Q155 -684 165 -692Q176 -700 194 -700H456Q471 -700 478 -693Q485 -686 485 -674Q485 -662 478 -656Q470 -649 458 -644L432 -636Q424 -633 418 -626Q412 -620 406 -606Q402 -590 392 -556Q382 -522 370 -477Q358 -432 345 -382Q332 -332 319 -282Q306 -234 296 -192Q286 -150 278 -123Q272 -95 270 -88ZM370 -338 518 -478 631 -164Q640 -138 650 -125Q660 -112 678 -112Q688 -112 696 -118Q704 -124 714 -135Q728 -146 740 -142Q748 -140 752 -131Q756 -122 750 -106Q735 -68 708 -42Q682 -14 648 0Q614 14 576 14Q528 14 505 -6Q482 -26 466 -71ZM270 -192 251 -242 617 -632Q646 -663 670 -682Q693 -700 715 -708Q738 -716 762 -716Q804 -716 826 -692Q848 -668 844 -631Q840 -589 814 -569Q788 -549 750 -549Q727 -549 709 -554Q691 -559 670 -559Q644 -559 620 -548Q596 -537 573 -511ZM1277 -164Q1268 -128 1271 -114Q1274 -100 1284 -100Q1292 -100 1298 -104Q1305 -108 1315 -117Q1326 -126 1332 -128Q1338 -130 1345 -126Q1353 -122 1354 -111Q1354 -100 1344 -82Q1322 -40 1278 -13Q1234 14 1182 14Q1140 14 1121 -7Q1103 -28 1103 -63Q1103 -75 1104 -88Q1106 -102 1108 -117Q1110 -132 1114 -148Q1118 -164 1122 -182L1134 -150Q1118 -100 1087 -63Q1056 -26 1014 -6Q972 14 925 14Q859 14 824 -28Q789 -70 798 -152Q803 -200 822 -248Q842 -295 875 -337Q908 -378 953 -410Q999 -442 1056 -460Q1114 -478 1181 -478Q1245 -478 1288 -470Q1331 -461 1352 -447Q1372 -432 1370 -416Q1368 -400 1359 -394Q1350 -388 1341 -381Q1332 -375 1328 -359ZM987 -152Q983 -112 991 -97Q999 -82 1013 -82Q1028 -82 1044 -94Q1060 -107 1076 -131Q1092 -154 1108 -187Q1123 -220 1136 -260Q1148 -300 1156 -346Q1164 -383 1158 -400Q1153 -418 1136 -418Q1116 -418 1096 -402Q1076 -386 1058 -358Q1040 -330 1025 -296Q1010 -262 1000 -224Q991 -188 987 -152ZM1750 -722Q1807 -722 1835 -696Q1862 -672 1862 -637Q1862 -604 1843 -584Q1824 -563 1788 -563Q1766 -563 1750 -571Q1734 -579 1722 -590Q1709 -600 1696 -608Q1683 -616 1667 -616Q1656 -616 1647 -611Q1638 -606 1634 -598Q1630 -590 1630 -579Q1630 -564 1637 -550Q1645 -535 1656 -518Q1666 -502 1674 -481Q1683 -460 1685 -435Q1687 -410 1677 -378L1614 -166Q1602 -128 1605 -115Q1608 -102 1620 -102Q1627 -102 1635 -106Q1643 -110 1653 -120Q1663 -130 1670 -131Q1676 -132 1682 -130Q1690 -126 1691 -114Q1692 -104 1682 -86Q1668 -56 1642 -34Q1616 -12 1580 1Q1544 14 1501 14Q1455 14 1434 -4Q1413 -21 1412 -53Q1410 -86 1424 -130L1553 -557Q1580 -644 1630 -682Q1681 -722 1750 -722ZM1848 -210Q1848 -210 1865 -214Q1882 -220 1909 -227Q1936 -235 1967 -244Q1998 -253 2028 -262Q2058 -270 2079 -276L2060 -257Q2067 -276 2071 -302Q2074 -328 2075 -361Q2075 -389 2066 -405Q2058 -420 2040 -420Q2026 -420 2010 -408Q1995 -396 1982 -372Q1969 -348 1959 -316Q1950 -283 1946 -242Q1938 -170 1963 -132Q1987 -95 2040 -95Q2066 -95 2089 -104Q2112 -114 2132 -130Q2152 -147 2168 -170Q2181 -185 2190 -190Q2198 -196 2208 -195Q2220 -195 2227 -184Q2234 -174 2228 -151Q2216 -107 2182 -70Q2148 -32 2092 -9Q2037 14 1959 14Q1884 14 1836 -12Q1789 -37 1770 -84Q1750 -131 1756 -196Q1762 -255 1788 -307Q1813 -358 1855 -397Q1897 -436 1952 -457Q2006 -479 2071 -479Q2123 -479 2156 -461Q2190 -444 2207 -414Q2224 -384 2228 -346Q2230 -336 2234 -328Q2238 -320 2244 -318Q2252 -316 2255 -311Q2259 -307 2259 -300Q2259 -289 2251 -280Q2243 -271 2220 -265Q2199 -260 2164 -250Q2129 -240 2088 -228Q2046 -217 2004 -206Q1963 -194 1929 -184Q1894 -175 1874 -169Q1852 -163 1852 -163ZM2518 -164Q2506 -128 2509 -115Q2512 -101 2523 -101Q2530 -101 2536 -105Q2543 -109 2554 -118Q2564 -128 2570 -129Q2577 -131 2583 -128Q2591 -124 2592 -113Q2592 -102 2583 -84Q2560 -40 2514 -14Q2468 14 2404 14Q2359 14 2338 -4Q2316 -22 2315 -54Q2314 -86 2330 -130L2390 -300Q2402 -334 2398 -348Q2395 -362 2384 -362Q2378 -362 2371 -358Q2364 -354 2353 -344Q2342 -336 2336 -334Q2330 -332 2323 -334Q2316 -338 2315 -350Q2314 -361 2324 -378Q2347 -422 2393 -450Q2440 -478 2500 -478Q2540 -478 2562 -461Q2584 -444 2587 -410Q2590 -376 2574 -328ZM2530 -534Q2482 -534 2456 -557Q2432 -580 2432 -612Q2432 -640 2449 -664Q2466 -688 2496 -704Q2526 -720 2568 -720Q2620 -720 2642 -696Q2666 -673 2665 -641Q2665 -611 2648 -587Q2631 -562 2601 -548Q2570 -534 2530 -534ZM3128 -380 3018 -370Q3018 -394 3010 -407Q3003 -419 2981 -419Q2958 -419 2936 -401Q2914 -384 2894 -354Q2874 -324 2860 -288Q2844 -251 2836 -213Q2827 -174 2827 -140Q2826 -106 2837 -93Q2847 -80 2864 -80Q2876 -80 2890 -88Q2904 -96 2918 -113Q2932 -130 2945 -155Q2958 -180 2968 -216L3068 -557Q3092 -644 3145 -682Q3198 -722 3268 -722Q3324 -722 3352 -698Q3380 -674 3380 -641Q3380 -604 3360 -582Q3339 -560 3302 -560Q3280 -560 3265 -568Q3250 -576 3238 -588Q3225 -599 3212 -608Q3200 -616 3185 -616Q3168 -616 3158 -606Q3148 -595 3148 -579Q3148 -565 3155 -550Q3162 -535 3172 -518Q3182 -502 3191 -481Q3199 -461 3202 -436Q3204 -410 3195 -378L3135 -162Q3126 -128 3129 -114Q3132 -100 3143 -100Q3150 -100 3156 -104Q3163 -108 3174 -117Q3184 -126 3190 -128Q3197 -130 3203 -126Q3211 -122 3212 -111Q3212 -100 3203 -82Q3188 -54 3163 -32Q3138 -10 3106 2Q3075 14 3040 14Q2998 14 2979 -7Q2960 -28 2960 -63Q2960 -79 2962 -97Q2964 -114 2968 -134Q2972 -154 2978 -176L2998 -166Q2975 -104 2942 -64Q2908 -24 2867 -6Q2826 14 2780 14Q2728 14 2696 -7Q2662 -28 2649 -68Q2636 -108 2642 -167Q2650 -228 2678 -285Q2707 -341 2754 -384Q2800 -428 2862 -453Q2924 -478 2996 -478Q3041 -478 3070 -465Q3100 -452 3114 -430Q3128 -408 3128 -380ZM3570 -480Q3650 -480 3705 -449Q3760 -418 3784 -363Q3808 -308 3794 -232Q3784 -176 3758 -130Q3732 -85 3692 -53Q3653 -20 3601 -3Q3549 14 3488 14Q3408 14 3353 -17Q3299 -48 3275 -103Q3252 -158 3265 -234Q3275 -290 3301 -336Q3327 -382 3367 -414Q3407 -446 3458 -463Q3509 -480 3570 -480ZM3482 -49Q3495 -47 3508 -54Q3521 -62 3533 -78Q3546 -95 3557 -119Q3568 -143 3578 -175Q3588 -206 3596 -244Q3609 -299 3611 -336Q3613 -374 3604 -394Q3596 -414 3577 -417Q3563 -419 3550 -412Q3538 -404 3525 -388Q3513 -372 3502 -347Q3491 -323 3481 -292Q3471 -260 3463 -222Q3450 -168 3448 -130Q3446 -92 3455 -72Q3464 -52 3482 -49ZM4148 -572 4065 -290 4037 -288Q4059 -354 4094 -396Q4130 -438 4175 -458Q4219 -478 4264 -478Q4330 -478 4365 -438Q4400 -398 4400 -328Q4400 -260 4376 -198Q4352 -137 4310 -89Q4268 -42 4216 -14Q4164 14 4108 14Q4047 14 4009 -17Q3971 -47 3976 -108L4006 -84L3921 -22Q3902 -8 3886 -1Q3871 6 3858 6Q3835 6 3828 -14Q3821 -34 3835 -81L3941 -458Q3965 -541 4010 -600Q4055 -659 4124 -690Q4194 -722 4294 -722Q4380 -722 4424 -695Q4469 -668 4469 -625Q4469 -592 4448 -568Q4426 -544 4388 -544Q4361 -544 4338 -560Q4314 -576 4294 -598Q4274 -619 4254 -635Q4234 -652 4214 -652Q4192 -652 4176 -633Q4161 -615 4148 -572ZM4174 -392Q4157 -390 4138 -372Q4120 -354 4102 -325Q4085 -296 4071 -260Q4057 -224 4048 -185Q4040 -147 4039 -112Q4038 -82 4048 -68Q4059 -52 4075 -52Q4093 -52 4111 -70Q4130 -87 4148 -116Q4166 -146 4180 -183Q4194 -220 4202 -259Q4211 -299 4211 -336Q4212 -358 4206 -370Q4202 -382 4193 -388Q4185 -393 4174 -392ZM4742 -480Q4822 -480 4878 -449Q4932 -418 4956 -363Q4980 -308 4966 -232Q4956 -176 4930 -130Q4904 -85 4865 -53Q4825 -20 4773 -3Q4722 14 4660 14Q4580 14 4526 -17Q4471 -48 4448 -103Q4424 -158 4437 -234Q4448 -290 4474 -336Q4500 -382 4539 -414Q4579 -446 4630 -463Q4682 -480 4742 -480ZM4654 -49Q4668 -47 4680 -54Q4694 -62 4706 -78Q4718 -95 4729 -119Q4740 -143 4750 -175Q4760 -206 4768 -244Q4781 -299 4783 -336Q4785 -374 4776 -394Q4768 -414 4749 -417Q4736 -419 4723 -412Q4710 -404 4698 -388Q4686 -372 4674 -347Q4663 -323 4653 -292Q4644 -260 4635 -222Q4622 -168 4620 -130Q4618 -92 4627 -72Q4636 -52 4654 -49ZM5226 -234 5263 -221Q5258 -162 5244 -118Q5230 -74 5206 -45Q5184 -16 5153 -1Q5122 14 5086 14Q5039 14 5016 -14Q4992 -42 4992 -86Q4993 -140 5018 -174Q5044 -208 5082 -208Q5111 -208 5128 -190Q5145 -172 5145 -142Q5145 -128 5142 -116Q5138 -104 5138 -94Q5138 -84 5143 -79Q5148 -74 5154 -74Q5165 -74 5180 -89Q5194 -104 5207 -140Q5220 -174 5226 -234ZM5380 -354 5391 -166Q5392 -136 5403 -118Q5413 -100 5434 -100Q5450 -100 5463 -110Q5476 -118 5492 -138Q5502 -150 5510 -154Q5517 -158 5526 -158Q5536 -158 5542 -150Q5547 -143 5544 -129Q5536 -95 5510 -62Q5484 -30 5446 -8Q5408 14 5362 14Q5318 14 5290 -3Q5261 -20 5246 -52Q5231 -86 5227 -134L5214 -316Q5212 -345 5203 -358Q5194 -372 5178 -372Q5166 -372 5151 -362Q5136 -353 5116 -328Q5110 -321 5105 -318Q5100 -314 5092 -314Q5082 -314 5076 -322Q5070 -330 5074 -348Q5084 -378 5110 -408Q5136 -438 5175 -458Q5215 -478 5266 -478Q5302 -478 5327 -463Q5351 -447 5364 -419Q5378 -391 5380 -354ZM5382 -206 5352 -216Q5355 -278 5371 -327Q5387 -376 5412 -410Q5438 -443 5470 -460Q5502 -478 5536 -478Q5582 -478 5606 -448Q5629 -418 5628 -372Q5628 -316 5602 -286Q5575 -256 5538 -256Q5512 -256 5495 -271Q5479 -286 5480 -312Q5480 -322 5484 -336Q5488 -350 5488 -362Q5488 -370 5483 -376Q5478 -382 5469 -382Q5456 -382 5443 -370Q5430 -358 5417 -335Q5405 -312 5396 -279Q5386 -246 5382 -206Z"/></svg>
+    <div id="busy" role="status">
+      <div id="bar"><i id="fill"></i></div>
+      <p id="note" class="quiet">Loading…</p>
+    </div>
+    <div id="cannot" role="alert" hidden>
+      <h1 id="title"></h1>
+      <p id="why"></p>
+      <p id="tip" class="quiet" hidden></p>
+      <button id="again" type="button" hidden></button>
+      <a href="https://kaleidobox.app">See Kaleidobox</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#shell { display: none; } p.off { font: 16px/1.5 system-ui, sans-serif; color: #f3e9d6; text-align: center; padding: 40px 24px; }</style>
+<p class="off">Kaleidobox needs JavaScript, which is off in this browser. <a style="color:#f6b63c" href="https://kaleidobox.app">See Kaleidobox</a></p></noscript>
 <script>
-var Module = {
-  setStatus(text) { const m = /\((\d+)\/(\d+)\)/.exec(text), p = document.getElementById('progress'); if (p && m) p.textContent = 'Loading ' + Math.round(100 * m[1] / m[2]) + '%'; },
-  onAbort(what) { const p = document.getElementById('progress'); if (p) p.textContent = 'Kaleidobox stopped: ' + what; },
-};
-// The app needs memory its threads can share, which a browser allows only on an "isolated" page.
-(window.isolationReady || Promise.resolve()).then(() => {
-  if (!window.crossOriginIsolated) { document.getElementById('progress').textContent = 'This browser can\'t run the web version of Kaleidobox.'; return; }
-  const s = document.createElement('script'); s.src = 'kaleidobox.js'; document.body.appendChild(s);
+var Module;
+function KaleidoboxPage(page) {
+  'use strict';
+  var FILES = {"script": "kaleidobox-a1c5848e792c.js", "wasm": "kaleidobox-2b1e67f87548.wasm", "bytes": 16179461, "worklet": "audio-worklet-38f1e4a1ab48.js"};      // { script, wasm, bytes, worklet }: make_page.py fills this in
+  var SECOND = 1000;
+  var state = 'loading';           // then 'running' or 'failed'
+  var timers = [];
+  function el(id) { return document.getElementById(id); }
+  function log(what, detail) { if (window.console) console.error('Kaleidobox: ' + what, detail === undefined ? '' : detail); }
+  function later(f, ms) { timers.push(setTimeout(f, ms)); }
+
+  // Remembers something across the one reload, even where storage is switched off.
+  function remember(key, value) {     // (value: a word, or null to forget)
+    try { if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value); return; } catch (e) {}
+    try { window.name = value === null ? '' : key + '=' + value; } catch (e) {}
+  }
+  function remembered(key) {
+    try { return sessionStorage.getItem(key); } catch (e) {}
+    return window.name.indexOf(key + '=') === 0 ? window.name.slice(key.length + 1) : null;
+  }
+
+  // The card: why is one of these. Details go to the console, never to the visitor.
+  var CARDS = {
+    unsupported: { why: "This browser can't run the web version.", tip: 'Try opening this page in Safari or Chrome.' },
+    isolation: { why: "This browser can't run the web version.", tip: 'Try opening this page in Safari or Chrome.', button: 'Retry' },
+    memory: { why: 'Kaleidobox ran out of memory on this device.', tip: 'Closing other tabs can help.', button: 'Start again' },
+    load: { why: "Kaleidobox couldn't load.", tip: 'Check your connection, then try again.', button: 'Retry' },
+    stopped: { why: 'Kaleidobox stopped working.', button: 'Start again' }
+  };
+  function fail(why, detail) {
+    log(why, detail);
+    if (state === 'failed' || state === 'leaving') return;
+    state = 'failed';
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    var card = CARDS[why];
+    el('title').textContent = page.app;
+    el('why').textContent = card.why;
+    el('tip').textContent = card.tip || ''; el('tip').hidden = !card.tip;
+    el('again').textContent = card.button || ''; el('again').hidden = !card.button;
+    el('again').onclick = function () { el('again').disabled = true; startAgain(why !== 'memory' && why !== 'stopped'); };
+    el('busy').hidden = true; el('cannot').hidden = false; el('shell').hidden = false;
+    try { if (Module && Module.JuceWeb) Module.JuceWeb.stopEverything(); } catch (e) { log('stopping', e); }
+  }
+  // Reloads. After a failed load, everything kept goes first (and the service worker looks for a newer self), so the next try is a clean one.
+  function startAgain(clean) {
+    var done = false;
+    state = 'leaving';
+    function go() { if (!done) { done = true; location.reload(); } }
+    if (!clean) return go();
+    remember('kaleidobox-reloaded', null);
+    setTimeout(go, 2 * SECOND);
+    var jobs = [];
+    try {
+      if (window.caches) jobs.push(caches.keys().then(function (names) {
+        return Promise.all(names.filter(function (n) { return n.indexOf('kaleidobox-') === 0; }).map(function (n) { return caches.delete(n); }));
+      }));
+      if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistration(page.worker).then(function (r) { return r && r.update(); }));
+    } catch (e) {}
+    Promise.all(jobs).then(go, go);
+  }
+
+  // The bar. The download is most of it; getting the app going fills the rest.
+  function progress(part) {
+    if (part === null) { el('bar').className = 'unknown'; return; }
+    el('bar').className = '';
+    el('fill').style.transform = 'scaleX(' + Math.max(0.02, Math.min(1, part)) + ')';
+  }
+
+  function whyOf(error) {
+    var text = String(error && (error.message || error));
+    if (/memory|OOM|enlarge|allocation/i.test(text)) return 'memory';
+    return state === 'running' ? 'stopped' : 'load';
+  }
+  window.addEventListener('error', function (e) {
+    if (state === 'failed') return;
+    var error = e.error, wasm = window.WebAssembly;
+    var broken = wasm && error && (error instanceof wasm.RuntimeError || error instanceof wasm.CompileError || error instanceof wasm.LinkError);
+    var thread = window.ErrorEvent && error instanceof ErrorEvent;          // (one of the app's threads stopped)
+    if (thread) return fail(whyOf(error), error.message);
+    if (broken || (state === 'loading' && e.filename && e.filename.indexOf(new URL('.', location.href).href) === 0)) fail(whyOf(error), error || e.message);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var wasm = window.WebAssembly;
+    if (wasm && (e.reason instanceof wasm.RuntimeError || e.reason instanceof wasm.CompileError || e.reason instanceof wasm.LinkError)) fail(whyOf(e.reason), e.reason);
+  });
+
+  // Can it run here at all? (The bytes are a tiny program that uses SIMD, which the app is built with.)
+  function missing() {
+    try {
+      if (!window.WebAssembly || !WebAssembly.Memory || !WebAssembly.validate) return 'WebAssembly';
+      if (!WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]))) return 'WebAssembly SIMD';
+      if (!window.AudioContext || !window.AudioWorkletNode || !('audioWorklet' in AudioContext.prototype)) return 'AudioWorklet';
+      if (!window.Worker || !window.fetch || !window.Promise || !window.URL || !window.Atomics) return 'Worker, fetch, Promise, URL or Atomics';
+    } catch (e) { return e; }
+    return null;
+  }
+
+  // Shared memory needs an "isolated" page, which the service worker makes: the first visit registers it and reloads once
+  // (or once more, if the worker wasn't quite in charge yet).
+  function isolate(go) {
+    if (window.crossOriginIsolated) {
+      remember('kaleidobox-reloaded', null);
+      return window.SharedArrayBuffer ? go() : fail('unsupported', 'no SharedArrayBuffer');
+    }
+    if (!navigator.serviceWorker) return fail('unsupported', 'no service workers');
+    var tries = +remembered('kaleidobox-reloaded') || 0;
+    if (tries >= 2) { remember('kaleidobox-reloaded', null); return fail('isolation', 'still not isolated after the reload'); }
+    later(function () { fail('isolation', 'the service worker never started'); }, 30 * SECOND);
+    navigator.serviceWorker.register(page.worker).then(function () { return navigator.serviceWorker.ready; }).then(function () {
+      if (state === 'failed') return;
+      remember('kaleidobox-reloaded', tries + 1);
+      location.reload();
+    }).catch(function (e) { fail(navigator.onLine === false ? 'load' : 'isolation', e); });
+  }
+
+  // Downloads and compiles the app at the same time, with the bar following the bytes.
+  function download() {
+    var stop = window.AbortController ? new AbortController() : null, last = Date.now(), got = 0;
+    var watch = setInterval(function () { if (stop && Date.now() - last > 45 * SECOND) { clearInterval(watch); stop.abort(); } }, SECOND);
+    function finished() { clearInterval(watch); }
+    var result = fetch(FILES.wasm, stop ? { signal: stop.signal } : {}).then(function (r) {
+      if (!r.ok) { var e = new Error('the app: ' + r.status); e.gone = r.status === 404; throw e; }
+      // (make_page.py wrote the size down: Content-Length is the squeezed size when the server squeezes it)
+      var total = FILES.bytes || (!r.headers.get('Content-Encoding') && +r.headers.get('Content-Length')) || 0;
+      if (!total || !r.body || !r.body.getReader) progress(null);
+      var streams = WebAssembly.compileStreaming && /^application\/wasm/.test(r.headers.get('Content-Type') || '');
+      var counted = r.body && r.body.getReader ? r.clone().body.getReader() : null;
+      function count() {
+        return counted.read().then(function (part) {
+          if (part.done) return;
+          last = Date.now(); got += part.value.length;
+          if (total) progress(0.9 * got / total);
+          return count();
+        });
+      }
+      var bytes = counted ? count() : Promise.resolve();
+      var module = streams ? WebAssembly.compileStreaming(r) : r.arrayBuffer().then(function (b) { return WebAssembly.compile(b); });
+      return Promise.all([module, bytes]);
+    }).then(function (both) { finished(); progress(0.94); return both[0]; });
+    result.catch(finished);
+    // (the little script that plays the sound, now: the service worker keeps it for when it's wanted a moment later)
+    fetch(FILES.worklet).catch(function () {});
+    return result;
+  }
+
+  // Asks for the memory. A browser sets the most it can ever need aside now, and a phone may say no to a lot: then less.
+  function makeMemory() {
+    for (var i = 0; i < page.memory.most.length; i++)
+      try { return new WebAssembly.Memory({ initial: page.memory.start * 16, maximum: page.memory.most[i] * 16, shared: true }); }
+      catch (e) { log('no room for ' + page.memory.most[i] + ' MB', e); }
+    return null;
+  }
+
+  // A page the browser kept from before a new build asks for files that have gone: fetch the page again, once.
+  function stale() {
+    if (navigator.onLine === false || remembered('kaleidobox-refreshed')) return state === 'leaving';
+    remember('kaleidobox-refreshed', '1');
+    log('files missing: fetching the page again');
+    startAgain(true);
+    return true;
+  }
+
+  function start() {
+    var memory = makeMemory();
+    if (!memory) return fail('memory', 'no shared memory');
+    var compiled = download();
+    compiled.then(function () {
+      // It's all here: from now on only this device can hold it up.
+      later(function () { fail('load', 'nothing on the screen a minute after the download'); }, 60 * SECOND);
+    }, function (e) {
+      if (e.gone && stale()) return;
+      fail(e.name === 'CompileError' && !/network|abort/i.test(e.message) && navigator.onLine !== false ? 'isolation' : 'load', e);
+    });
+    Module = page.module;
+    Module.wasmMemory = memory;
+    Module.workletUrl = new URL(FILES.worklet, location.href).href;
+    Module.instantiateWasm = function (imports, ready) {
+      compiled.then(function (module) {
+        WebAssembly.instantiate(module, imports).then(function (instance) { progress(0.97); ready(instance, module); })
+          .catch(function (e) { fail(whyOf(e), e); });
+      }, function () {});      // (a failed download is dealt with above)
+      return {};
+    };
+    Module.onAbort = function (what) { fail(whyOf(what), what); };
+    Module.onFirstPaint = function () {
+      if (state !== 'loading') return;
+      state = 'running';
+      for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+      remember('kaleidobox-refreshed', null);
+      el('shell').hidden = true;
+    };
+    var s = document.createElement('script');
+    s.src = FILES.script;
+    s.onerror = function () { stale() || fail('load', 'the script'); };
+    document.body.appendChild(s);
+  }
+
+  later(function () { el('note').textContent = 'Still loading\u2026 slow connection?'; }, 20 * SECOND);
+  var lacks = missing();
+  if (lacks) fail('unsupported', lacks);
+  else isolate(start);
+}
+</script>
+
+<script>
+KaleidoboxPage({
+  app: 'Kaleidobox',
+  worker: 'isolation.js',
+  memory: { start: 256, most: [2048, 1024] },               // MB; CMakeLists.txt has the same numbers
+  module: {}
 });
 </script>
 </body>
