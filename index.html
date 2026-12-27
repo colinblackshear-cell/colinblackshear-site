@@ -6,11 +6,6 @@
 <title>Colin Blackshear</title>
 <meta name="description" content="Colin Blackshear's studio: films, music, painting, the Kaleidobox and whatever comes next.">
 <meta name="theme-color" content="#0c0d0c">
-<script>
-// inside Instagram, Facebook, TikTok and the like a 3D room is too much for the app's browser, so they get the pre-rendered set
-// (?3d keeps the 3D studio for anyone who asks for it)
-if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent) && !/[?&]3d\b/.test(location.search)) location.replace('lite/');
-</script>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -95,6 +90,8 @@ body.inside .index{opacity:0;pointer-events:none}
 (() => {
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, PHONE = matchMedia('(pointer: coarse)').matches;
+// Instagram, Facebook, TikTok and the like open links in their own small browser: the studio stays, drawn a little lighter there
+const INAPP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent);
 
 /* What's in the room. To add a piece: give it an id here and build its object below (or reuse 'plinth').
    go: a page to walk into; card: a note for something not hung yet; open: 'kaleidobox' for the teaser. */
@@ -115,7 +112,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
 catch (e) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><p>This browser can’t show the 3D studio.<br><a href="films/">Go to the films</a></p></div>'); return; }
 THREE.ColorManagement.legacyMode = false;
-renderer.setPixelRatio(Math.min(devicePixelRatio, PHONE ? 1.6 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, INAPP ? 1.25 : PHONE ? 1.6 : 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = PHONE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
