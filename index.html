@@ -94,11 +94,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, PHONE = m
 const INAPP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Snapchat|Line\//i.test(navigator.userAgent);
 
 /* What's in the room. To add a piece: give it an id here and build its object below (or reuse 'plinth').
-   go: a page to walk into; card: a note for something not hung yet; open: 'kaleidobox' for the teaser. */
+   go: a page to walk into; card: a note for something not hung yet. The Kaleidobox walks into its showcase page,
+   kaleidobox/ (open: 'kaleidobox' would open the old playable piece in studio/kaleidobox.js instead). */
 const PIECES = [
   { id: 'films',  name: 'Films',            sub: 'The TV · ten channels',      go: 'tv/#films' },
   { id: 'music',  name: 'Music',            sub: 'The radio',                  go: 'music/' },
-  { id: 'kbox',   name: 'The Kaleidobox',   sub: 'Make a beat · play it', open: 'kaleidobox' },
+  { id: 'kbox',   name: 'The Kaleidobox',   sub: 'The instrument · see it, hear it', go: 'kaleidobox/' },
   { id: 'paint',  name: 'Painting & drawing', sub: 'The easel',
     card: ['On the easel', 'Painting & drawing', 'The canvases are still drying. Paintings, drawings and sketchbooks will hang here soon.'] },
   { id: 'lab',    name: 'The lab',          sub: 'Interactive experiments',    go: 'lab/' },
